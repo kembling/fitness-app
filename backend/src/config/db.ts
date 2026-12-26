@@ -22,6 +22,10 @@ export const pool = new pg.Pool({
   idleTimeoutMillis: 30_000,  // close connections idle for 30 s
 });
 
+// Hosted databases close idle connections when they go to sleep. Without this
+// listener that would crash the server; the pool simply reconnects next time.
+pool.on('error', (err) => console.error('[database] idle connection lost:', err.message));
+
 /**
  * Run one parameterised query.
  * ALWAYS pass user input through `params` ($1, $2 …) – never glue it into

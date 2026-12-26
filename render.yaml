@@ -1,0 +1,20 @@
+# Render Blueprint: how the app is built and started online.
+# No rootDir here: the server also needs the frontend/ folder next to backend/.
+services:
+  - type: web
+    name: pulseform
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm --prefix backend ci --include=dev && npm --prefix backend run build && npm --prefix backend run db:init:prod
+    startCommand: npm --prefix backend start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL   # asked for when the Blueprint is created
+        sync: false

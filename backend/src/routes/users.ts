@@ -8,6 +8,7 @@
  */
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
+import { env } from '../config/env.js';
 import { query, withTransaction } from '../config/db.js';
 import { HttpError } from '../utils/httpError.js';
 import * as v from '../utils/validate.js';
@@ -33,6 +34,17 @@ export interface PublicUser {
 
 export const usersRouter = Router();
 usersRouter.use(requireAuth); // every route below needs a logged-in user
+
+// The demo login is public, so online nobody may change its profile or password, or delete it.
+usersRouter.use(async (req, _res, next) => {
+  if (env.isProduction && req.method !== 'GET') {
+    const { rows } = await query<{ email: string }>('SELECT email FROM users WHERE id = $1', [currentUserId(req)]);
+    if (rows[0]?.email === env.demoEmail) {
+      throw new HttpError(403, 'The demo account cannot be changed. Create your own free account instead.');
+    }
+  }
+  next();
+});
 
 // --------------------------------------------------------------- read
 usersRouter.get('/me', async (req, res) => {

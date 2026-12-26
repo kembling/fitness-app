@@ -31,6 +31,9 @@ const FRONTEND_DIR = path.resolve(__dirname, '../../frontend');
 const app = express();
 
 app.disable('x-powered-by'); // don't advertise that we run Express
+// Behind a hosting service every request comes through its proxy. Trust that one
+// hop only, so visitors cannot fake their IP address to dodge the rate limiter.
+if (env.isProduction) app.set('trust proxy', 1);
 
 // ---- Security headers (a light-weight version of the "helmet" package) ----
 app.use((_req: Request, res: Response, next: NextFunction) => {

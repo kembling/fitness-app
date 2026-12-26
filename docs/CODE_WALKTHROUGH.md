@@ -46,7 +46,7 @@ If validation fails at step 5, the server answers `400 { error, details }`, and
 | File | What it does |
 |---|---|
 | `src/server.ts` | Creates the app. **Order matters:** headers, body parsing, API routes, page protection, static files, 404 page, error handler last. |
-| `src/config/env.ts` | Reads `.env` once and exports a typed `env` object. A missing required setting stops the server with a clear message. |
+| `src/config/env.ts` | Reads `.env` once and exports a typed `env` object. A missing required setting stops the server with a clear message. `DATABASE_URL`, if set, replaces the `DB_*` settings. |
 | `src/config/db.ts` | The connection pool, `query()` and `withTransaction()`. It also makes `NUMERIC` and `BIGINT` arrive as numbers and `DATE` as a `'YYYY-MM-DD'` string, so time zones cannot shift a day. |
 
 ### Middleware (`src/middleware/`)

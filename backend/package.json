@@ -4,6 +4,7 @@
   "private": true,
   "description": "REST API for the Pulseform fitness app (Express + TypeScript + PostgreSQL)",
   "type": "module",
+  "engines": { "node": ">=20" },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
@@ -11,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "db:init": "tsx src/scripts/initDb.ts",
     "db:reset": "tsx src/scripts/initDb.ts --reset",
+    "db:init:prod": "node dist/scripts/initDb.js",
     "test:smoke": "tsx src/scripts/smokeTest.ts"
   },
   "dependencies": {

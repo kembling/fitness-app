@@ -16,7 +16,7 @@ import { env } from '../config/env.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DB_DIR = path.resolve(__dirname, '../../db');
 
-export const DEMO_EMAIL = 'demo@pulseform.app';
+export const DEMO_EMAIL = env.demoEmail;
 export const DEMO_PASSWORD = 'Demo1234';
 
 async function runSqlFile(file: string) {
