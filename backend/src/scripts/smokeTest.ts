@@ -111,6 +111,8 @@ async function main() {
   const logs = await call('GET', '/api/progress/logs');
   check('history lists the workout', logs.data.total === 1 && logs.data.logs[0].volume_kg === 1500, logs.data);
   check('log detail', (await call('GET', `/api/progress/logs/${log.data.id}`)).data.log?.exercises?.length === 1);
+  const exHistory = (await call('GET', `/api/exercises/${all.data.exercises[0].id}`)).data.history;
+  check('exercise history has the logged weight', exHistory?.length === 1 && exHistory[0].weight_kg === 50, exHistory);
   check('future date rejected', (await call('POST', '/api/progress/logs', { title: 'Future', duration_minutes: 10, performed_on: '2999-01-01' })).status === 400);
   check('impossible date rejected', (await call('POST', '/api/progress/metrics', { weight_kg: 80, recorded_on: '2026-02-31' })).status === 400);
   const metric = await call('POST', '/api/progress/metrics', { weight_kg: 80.5 });

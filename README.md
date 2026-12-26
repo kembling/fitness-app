@@ -96,7 +96,7 @@ users ──< workout_plans (custom plans, user_id NULL = built-in) ──< work
 | Register (goal + level), log in, log out, "demo" login, password strength meter | `register.html`, `login.html` |
 | Protected routes: the API returns 401 and `/app.html` redirects to login when signed out | `middleware/auth.ts`, `server.ts` |
 | Personal dashboard: greeting, weekly goal ring, minutes, calories, streak, 7-day chart, current plan, recent workouts, weight trend, exercise of the day | `#/dashboard` |
-| Exercise library: 7 category chips, live search, difficulty filter, detail page with steps, tip, muscles and personal best | `#/exercises` |
+| Exercise library: 7 category chips, live search, difficulty filter, detail page with steps, tip, muscles, personal best and progress chart | `#/exercises` |
 | Workout plans: 7 built-in plans plus custom plans (create, edit, delete), set as current plan | `#/workouts` |
 | Live session: timer with pause, tap-to-complete sets, rest countdown, reps/weight, save to history. Survives a page refresh | `#/workouts/:id/session` |
 | Progress: totals, 8-week consistency chart, muscle-balance donut, weight chart with add/delete, personal records, paginated history, workout detail and delete | `#/progress` |
@@ -162,7 +162,7 @@ All endpoints are under `/api` and use JSON. Everything except `register`, `logi
 | PUT | `/api/users/me/password` | `{ currentPassword, newPassword }` |
 | GET | `/api/exercises/categories` | Count per category |
 | GET | `/api/exercises?category=&difficulty=&search=` | Filtered list |
-| GET | `/api/exercises/:id` | Detail + plans using it + personal best |
+| GET | `/api/exercises/:id` | Detail + plans using it + personal best + history |
 | GET | `/api/workouts/plans?owner=mine\|builtin&difficulty=` | Plan cards |
 | GET | `/api/workouts/plans/:id` | Plan with ordered exercises |
 | POST / PUT / DELETE | `/api/workouts/plans[/:id]` | Create / edit / delete a custom plan |
@@ -211,7 +211,7 @@ cd backend
 npm run test:smoke
 ```
 
-This runs **46 end-to-end checks** through the real HTTP API: registration, validation, login/logout,
+This runs **47 end-to-end checks** through the real HTTP API: registration, validation, login/logout,
 protection, brute-force lockout, exercise filters, plans (create/edit/delete/activate), logging workouts,
 weight, stats, dashboard, profile, password change and account deletion. It cleans up after itself.
 

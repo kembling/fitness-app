@@ -4,13 +4,14 @@
  *  renderList   #/exercises?category=legs&difficulty=beginner&search=squat
  *               category chips + search + difficulty filter → card grid
  *  renderDetail #/exercises/:id
- *               image, instructions, tips, muscles, personal best,
+ *               image, instructions, tips, muscles, personal best, progress chart,
  *               plans that use it, "log this exercise", "add to my plan"
  *
  * Filters live in the URL, so the back button and shared links work.
  */
 import { api } from '../api.js';
-import { html, render as paint, icon, debounce, setTitle, CATEGORY_META, formatNumber, $, $$ } from '../ui.js';
+import { html, render as paint, icon, debounce, setTitle, CATEGORY_META, formatNumber, formatDate, $, $$ } from '../ui.js';
+import { lineChart } from '../charts.js';
 import { difficultyBadge, categoryTag, emptyState } from './shared.js';
 import { openLogWorkoutModal } from './log-workout.js';
 import { openPlanBuilder } from './workouts.js';
@@ -122,8 +123,25 @@ export async function renderList({ el, query, isCurrent }) {
 }
 
 /* ============================== DETAIL ============================== */
+/** Chart of the best weight per day, or the best reps for bodyweight exercises. */
+function historyChart(history) {
+  const weighted = history.some((h) => h.weight_kg > 0);
+  const points = history
+    .map((h) => ({ label: h.performed_on, value: weighted ? h.weight_kg : h.reps }))
+    .filter((p) => p.value > 0);
+  if (points.length < 2) {
+    return html`<p class="muted">Log this exercise with a weight or reps on two different days to see your progress chart.</p>`;
+  }
+  return html`
+    <small class="faint">${weighted ? 'Best weight (kg)' : 'Most reps in a set'} per training day</small>
+    ${lineChart(points, {
+      width: 380, height: 190, unit: weighted ? ' kg' : ' reps',
+      formatLabel: (l) => formatDate(l, { day: 'numeric', month: 'short' }),
+    })}`;
+}
+
 export async function renderDetail({ el, params, isCurrent }) {
-  const { exercise: ex, plans, personal } = await api.exercises.get(params[0]);
+  const { exercise: ex, plans, personal, history } = await api.exercises.get(params[0]);
   if (!isCurrent()) return;
   setTitle(ex.name, 'Exercise Library');
 
@@ -166,8 +184,9 @@ export async function renderDetail({ el, params, isCurrent }) {
             </a>`)}</div>` : html`<p class="muted">Not part of any plan yet — add it to your own.</p>`}
         </article>
         <article class="card">
-          <div class="card-head"><h2>Your history</h2></div>
-          <p class="muted">${personal.times_logged
+          <div class="card-head"><h2>Your progress</h2></div>
+          ${personal.times_logged ? historyChart(history) : ''}
+          <p class="muted" style="margin-top:12px">${personal.times_logged
             ? `Logged ${personal.times_logged} time${personal.times_logged === 1 ? '' : 's'}. Keep pushing for a new personal best!`
             : 'You have not logged this exercise yet.'}</p>
         </article>
@@ -175,7 +194,7 @@ export async function renderDetail({ el, params, isCurrent }) {
     </section>`);
 
   $('#logThis', el).addEventListener('click', () =>
-    openLogWorkoutModal({ preset: { title: ex.name, exerciseId: ex.id } }));
+    openLogWorkoutModal({ preset: { title: ex.name, exerciseId: ex.id }, onSaved: () => { if (isCurrent()) renderDetail({ el, params, isCurrent }); } }));
   $('#addToPlan', el).addEventListener('click', () =>
     openPlanBuilder({ preset: { exercises: [{ exercise_id: ex.id, sets: 3, reps: '10', rest_seconds: 60 }] } }));
 }

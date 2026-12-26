@@ -74,7 +74,7 @@ everything. They simply `throw new HttpError(404, '...')`.
 |---|---|
 | `auth.ts` | Login gives the same message for a wrong email and a wrong password, so it does not reveal which emails exist. |
 | `users.ts` | `USER_COLUMNS` lists the columns that are safe to send, never `password_hash`. Saving a profile that has a weight also writes today's `body_metrics` entry. |
-| `exercises.ts` | Read-only. The `WHERE` clause is built from the filters, but the values are always passed as parameters. |
+| `exercises.ts` | Read-only. The detail response includes the user's last 30 training days for the chart. The `WHERE` clause is built from the filters, but the values are always passed as parameters. |
 | `workouts.ts` | `PLAN_SUMMARY_SQL` is shared by the list and detail queries. Updating a plan deletes its exercise rows and inserts them again, so **those rows get new ids**. |
 | `progress.ts` | Workout logs, body weight and statistics. `generate_series` fills weeks without workouts with 0. Adding a weight updates the profile's current weight. |
 | `dashboard.ts` | Returns the whole home screen in one response. `computeStreak` counts consecutive days ending today or yesterday. |
@@ -158,7 +158,7 @@ A view may return a **cleanup function**. The router calls it before drawing the
 | File | What it does |
 |---|---|
 | `dashboard.js` | Draws the single `/api/dashboard` response. |
-| `exercises.js` | Library and detail page. The filters are kept in the URL, and typing is debounced by 300 ms. |
+| `exercises.js` | Library and detail page, with a chart of best weight (or reps) per day. The filters are kept in the URL, and typing is debounced by 300 ms. |
 | `workouts.js` | Plan list, plan detail, and `openPlanBuilder` for creating and editing plans. |
 | `session.js` | The live workout (see below). |
 | `progress.js` | Charts, weight entries, records and history. Exports `openLogDetail`, which the dashboard also uses. |

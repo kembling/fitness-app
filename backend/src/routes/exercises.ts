@@ -3,7 +3,7 @@
  *
  *   GET /api/exercises/categories                       -> [{ category, count }]
  *   GET /api/exercises?category=chest&search=press&difficulty=beginner
- *   GET /api/exercises/:id                              -> exercise + plans that use it
+ *   GET /api/exercises/:id                              -> exercise + plans that use it + personal best and history
  */
 import { Router } from 'express';
 import { query } from '../config/db.js';
@@ -70,7 +70,7 @@ exercisesRouter.get('/:id', async (req, res) => {
   const { rows } = await query('SELECT * FROM exercises WHERE id = $1', [id]);
   if (!rows.length) throw new HttpError(404, 'Exercise not found');
 
-  const [plans, best] = await Promise.all([
+  const [plans, best, history] = await Promise.all([
     // Plans (built-in or the user's own) that contain this exercise
     query(
       `SELECT DISTINCT p.id, p.name, p.difficulty
@@ -86,7 +86,15 @@ exercisesRouter.get('/:id', async (req, res) => {
         WHERE le.exercise_id = $1 AND l.user_id = $2`,
       [id, userId],
     ),
+    // Best weight and reps on each of the last 30 training days (for the chart)
+    query(
+      `SELECT l.performed_on, MAX(le.weight_kg) AS weight_kg, MAX(le.reps)::int AS reps
+         FROM workout_log_exercises le JOIN workout_logs l ON l.id = le.log_id
+        WHERE le.exercise_id = $1 AND l.user_id = $2
+        GROUP BY l.performed_on ORDER BY l.performed_on DESC LIMIT 30`,
+      [id, userId],
+    ),
   ]);
 
-  res.json({ exercise: rows[0], plans: plans.rows, personal: best.rows[0] });
+  res.json({ exercise: rows[0], plans: plans.rows, personal: best.rows[0], history: history.rows.reverse() }); // oldest → newest
 });
