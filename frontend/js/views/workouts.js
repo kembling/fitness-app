@@ -122,12 +122,12 @@ export async function renderDetail({ el, params, isCurrent }) {
         ${is_active ? html`<span class="badge badge-accent">${icon('check', 12)} Your current plan</span>` : ''}
       </div>
       <h2>${plan.name}</h2>
-      ${plan.description ? html`<p class="muted" style="max-width:640px;font-size:16px">${plan.description}</p>` : ''}
+      ${plan.description ? html`<p class="muted max-w-[640px] text-[16px]">${plan.description}</p>` : ''}
       <div class="plan-hero-stats">
         <div class="meta"><small>Exercises</small><strong>${plan.exercise_count}</strong></div>
         <div class="meta"><small>Total sets</small><strong>${totalSets}</strong></div>
         <div class="meta"><small>Session length</small><strong>~${plan.est_minutes} min</strong></div>
-        <div class="meta"><small>Completed</small><strong>${history.times_completed}×${history.last_completed ? html` <span class="faint" style="font-weight:400;font-size:12px">· last ${formatDate(history.last_completed, { day: 'numeric', month: 'short' })}</span>` : ''}</strong></div>
+        <div class="meta"><small>Completed</small><strong>${history.times_completed}×${history.last_completed ? html` <span class="faint font-normal text-[12px]">· last ${formatDate(history.last_completed, { day: 'numeric', month: 'short' })}</span>` : ''}</strong></div>
       </div>
       <div class="row wrap">
         <a class="btn btn-primary btn-lg" href="#/workouts/${plan.id}/session">${icon('play', 16)} Start workout</a>

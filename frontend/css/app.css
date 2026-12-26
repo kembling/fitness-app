@@ -1,3 +1,6 @@
+/* In the "components" layer so Tailwind classes can override it (see backend/styles/tailwind.css) */
+@layer components {
+
 /* =====================================================================
    app.css – the logged-in application (app.html)
    1. Shell: sidebar, top bar, bottom nav     5. Exercises
@@ -395,3 +398,5 @@ body.no-scroll { overflow: hidden; }
 .danger-zone { border-color: rgba(255,91,91,.3); }
 .danger-zone h3 { color: var(--danger); }
 @media (max-width: 1000px) { .profile-grid { grid-template-columns: 1fr; } .profile-card { position: static; } }
+
+} /* end @layer components */

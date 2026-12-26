@@ -77,7 +77,7 @@ export async function render({ el, params, isCurrent }) {
       </div>
     </section>
 
-    <div class="stack" style="gap:16px">
+    <div class="stack gap-4">
       ${plan.exercises.map((ex, idx) => html`
         <article class="card session-ex" data-ex="${ex.id}">
           <div class="session-ex-head">
@@ -96,12 +96,12 @@ export async function render({ el, params, isCurrent }) {
           <div class="session-inputs">
             <div class="field"><label>Reps per set</label><input class="input" type="number" min="0" max="500" data-input="reps" /></div>
             <div class="field"><label>Weight (kg)</label><input class="input" type="number" min="0" max="1000" step="0.5" data-input="weight" /></div>
-            <a class="link" style="align-self:center" href="#/exercises/${ex.exercise_id}">How to ${icon('arrowRight', 14)}</a>
+            <a class="link self-center" href="#/exercises/${ex.exercise_id}">How to ${icon('arrowRight', 14)}</a>
           </div>
         </article>`)}
     </div>
 
-    <div class="row" style="justify-content:center">
+    <div class="row justify-center">
       <button class="btn btn-ghost" id="discardBtn">${icon('trash', 16)} Discard session</button>
     </div>`);
 
@@ -154,7 +154,7 @@ export async function render({ el, params, isCurrent }) {
       <small class="eyebrow">Rest</small>
       <div class="rest-time">${formatClock(left)}</div>
       <small class="faint">Next: ${nextLabel}</small>
-      <div class="row" style="justify-content:center">
+      <div class="row justify-center">
         <button class="btn btn-soft btn-sm" data-add>+15s</button>
         <button class="btn btn-primary btn-sm" data-skip>Skip rest</button>
       </div>`);

@@ -5,7 +5,7 @@ workout plans with a live session timer, and track their progress with charts an
 
 | Layer     | Technology                                                                  |
 |-----------|-----------------------------------------------------------------------------|
-| Frontend  | HTML5, CSS3, vanilla JavaScript (ES modules, no framework, no build step)   |
+| Frontend  | HTML5, CSS3 + Tailwind CSS 4, vanilla JavaScript (ES modules, no framework) |
 | Backend   | Node.js + Express 5, written in **TypeScript**                              |
 | Database  | PostgreSQL (database `fitness`)                                             |
 | API       | REST + JSON                                                                 |
@@ -28,7 +28,7 @@ copy .env.example .env        # then edit DB_PASSWORD etc. if different
 # 3. Create tables + load exercises, plans and the demo account
 npm run db:init
 
-# 4. Start the server
+# 4. Start the server (also rebuilds the Tailwind CSS when you edit the frontend)
 npm run dev
 ```
 
@@ -112,9 +112,10 @@ fitness-app/
 ├── README.md                    ← you are here
 ├── docs/CODE_WALKTHROUGH.md     ← file-by-file explanation of the code
 ├── backend/
-│   ├── package.json             scripts: dev, build, start, db:init, db:reset, test:smoke
+│   ├── package.json             scripts: dev, css, build, start, db:init, db:reset, test:smoke
 │   ├── tsconfig.json
 │   ├── .env / .env.example      configuration (DB credentials, JWT secret)
+│   ├── styles/tailwind.css     Tailwind setup (generates frontend/css/tailwind.css)
 │   ├── db/
 │   │   ├── schema.sql           table definitions
 │   │   └── seed.sql             exercises + built-in plans
@@ -223,7 +224,7 @@ weight, stats, dashboard, profile, password change and account deletion. It clea
 
 ```powershell
 cd backend
-npm run build      # compiles TypeScript → dist/
+npm run build      # builds the Tailwind CSS and compiles TypeScript → dist/
 $env:NODE_ENV="production"; npm start
 ```
 

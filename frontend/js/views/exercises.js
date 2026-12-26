@@ -37,7 +37,7 @@ export async function renderList({ el, query, isCurrent }) {
       </div>
     </div>
 
-    <div class="stack" style="gap:14px">
+    <div class="stack gap-3.5">
       <div class="chips" role="tablist" aria-label="Category">
         <button class="chip" data-category="all" role="tab">All <span class="count">${total}</span></button>
         ${categories.map((c) => html`
@@ -80,7 +80,7 @@ export async function renderList({ el, query, isCurrent }) {
     $$('.chip', el).forEach((c) => c.classList.toggle('active', c.dataset.category === filters.category));
     syncUrl();
     const id = ++requestId;
-    results.innerHTML = '<div class="row" style="justify-content:center;padding:40px"><div class="spinner"></div></div>';
+    results.innerHTML = '<div class="row justify-center p-10"><div class="spinner"></div></div>';
     const { exercises } = await api.exercises.list(filters);
     if (id !== requestId) return; // a newer search already started
 
@@ -153,7 +153,7 @@ export async function renderDetail({ el, params, isCurrent }) {
       <div class="ex-info">
         <div class="row wrap">${categoryTag(ex.category)} ${difficultyBadge(ex.difficulty)}</div>
         <h2>${ex.name}</h2>
-        <p class="muted" style="font-size:16px">${ex.description}</p>
+        <p class="muted text-[16px]">${ex.description}</p>
         <div class="meta-grid">
           <div class="meta"><small>Equipment</small><strong>${ex.equipment}</strong></div>
           <div class="meta"><small>Burn rate</small><strong>~${ex.calories_per_min} kcal/min</strong></div>
@@ -171,9 +171,9 @@ export async function renderDetail({ el, params, isCurrent }) {
       <article class="card">
         <div class="card-head"><h2>How to do it</h2></div>
         <ol class="steps-list">${ex.instructions.map((step) => html`<li><p>${step}</p></li>`)}</ol>
-        ${ex.tips ? html`<div class="tip" style="margin-top:22px">${icon('info', 18)}<div><strong>Coach's tip</strong><br />${ex.tips}</div></div>` : ''}
+        ${ex.tips ? html`<div class="tip mt-5.5">${icon('info', 18)}<div><strong>Coach's tip</strong><br />${ex.tips}</div></div>` : ''}
       </article>
-      <div class="stack" style="gap:20px">
+      <div class="stack gap-5">
         <article class="card">
           <div class="card-head"><h2>Featured in plans</h2></div>
           ${plans.length ? html`<div class="list">${plans.map((p) => html`
@@ -186,7 +186,7 @@ export async function renderDetail({ el, params, isCurrent }) {
         <article class="card">
           <div class="card-head"><h2>Your progress</h2></div>
           ${personal.times_logged ? historyChart(history) : ''}
-          <p class="muted" style="margin-top:12px">${personal.times_logged
+          <p class="muted mt-3">${personal.times_logged
             ? `Logged ${personal.times_logged} time${personal.times_logged === 1 ? '' : 's'}. Keep pushing for a new personal best!`
             : 'You have not logged this exercise yet.'}</p>
         </article>

@@ -37,11 +37,11 @@ export async function render({ el, isCurrent }) {
           <h2>${user.name}</h2>
           <small class="faint">${user.email}</small>
         </div>
-        <div class="row wrap" style="justify-content:center">
+        <div class="row wrap justify-center">
           <span class="badge badge-${user.fitness_level}">${user.fitness_level}</span>
           <span class="badge">${GOAL_LABELS[user.goal]}</span>
         </div>
-        ${user.bio ? html`<p class="muted" style="font-size:14px">${user.bio}</p>` : ''}
+        ${user.bio ? html`<p class="muted text-[14px]">${user.bio}</p>` : ''}
         <small class="faint">Member since ${formatDate(user.created_at.slice(0, 10), { month: 'long', year: 'numeric' })}</small>
         <div class="profile-stats">
           <div><strong>${stats.total_workouts}</strong><small>Workouts</small></div>
@@ -52,7 +52,7 @@ export async function render({ el, isCurrent }) {
         <button class="btn btn-ghost btn-block" id="logoutBtn2">${icon('logout', 16)} Log out</button>
       </aside>
 
-      <div class="stack" style="gap:20px">
+      <div class="stack gap-5">
         <!-- Personal details -->
         <article class="card">
           <div class="card-head"><div><h2>Personal details</h2><small class="faint">Used to personalise your plans and stats</small></div></div>
@@ -76,7 +76,7 @@ export async function render({ el, isCurrent }) {
             <div class="field"><label for="pf-weight">Weight (kg)</label><input class="input" id="pf-weight" type="number" name="weight_kg" min="20" max="400" step="0.1" value="${user.weight_kg ?? ''}" placeholder="72.5" /></div>
             <div class="field"><label for="pf-weekly">Weekly workout goal</label><input class="input" id="pf-weekly" type="number" name="weekly_goal" min="1" max="14" value="${user.weekly_goal}" /></div>
             <div class="field span-2"><label for="pf-bio">Bio (optional)</label><textarea class="textarea" id="pf-bio" name="bio" maxlength="280" placeholder="What are you training for?">${user.bio ?? ''}</textarea></div>
-            <div class="span-2 row" style="justify-content:flex-end"><button class="btn btn-primary" type="submit">Save changes</button></div>
+            <div class="span-2 row justify-end"><button class="btn btn-primary" type="submit">Save changes</button></div>
           </form>
         </article>
 
@@ -87,14 +87,14 @@ export async function render({ el, isCurrent }) {
             <div class="field span-2"><label for="pw-current">Current password</label><input class="input" id="pw-current" type="password" name="currentPassword" autocomplete="current-password" /></div>
             <div class="field"><label for="pw-new">New password</label><input class="input" id="pw-new" type="password" name="newPassword" autocomplete="new-password" /></div>
             <div class="field"><label for="pw-confirm">Confirm new password</label><input class="input" id="pw-confirm" type="password" name="confirmPassword" autocomplete="new-password" /></div>
-            <div class="span-2 row" style="justify-content:flex-end"><button class="btn btn-soft" type="submit">Update password</button></div>
+            <div class="span-2 row justify-end"><button class="btn btn-soft" type="submit">Update password</button></div>
           </form>
         </article>
 
         <!-- Danger zone -->
         <article class="card danger-zone">
           <div class="row-between wrap">
-            <div><h3>Delete account</h3><p class="muted" style="font-size:14px">Permanently remove your account, plans, workouts and measurements.</p></div>
+            <div><h3>Delete account</h3><p class="muted text-[14px]">Permanently remove your account, plans, workouts and measurements.</p></div>
             <button class="btn btn-danger" id="deleteAccount">${icon('trash', 16)} Delete account</button>
           </div>
         </article>

@@ -1,0 +1,37 @@
+/* =====================================================================
+   tailwind.css – Tailwind setup. `npm run css` scans the frontend for class
+   names and writes only the classes in use to frontend/css/tailwind.css
+   (generated: never edit that file by hand).
+
+   Layer order: later layers win. Our own stylesheets sit in "components",
+   so a Tailwind class such as mt-4 can always override them.
+   Tailwind's own reset ("preflight") is left out: base.css has one already.
+   ===================================================================== */
+@layer theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../../frontend/**/*.{html,js}";
+/* our own stylesheets already use these class names */
+@source not inline("{container,ring,visible,sr-only}");
+
+/* Our design tokens (css/base.css) as Tailwind names: bg-surface, text-muted, font-display … */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}

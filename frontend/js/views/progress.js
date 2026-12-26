@@ -88,13 +88,13 @@ export async function render({ el, isCurrent }) {
           <button class="btn btn-primary" type="submit">Add entry</button>
         </form>
         ${metricsRes.metrics.length ? html`
-          <details style="margin-top:16px">
-            <summary class="link" style="cursor:pointer">Show all entries</summary>
-            <table class="mini-table" style="margin-top:10px">
+          <details class="mt-4">
+            <summary class="link cursor-pointer">Show all entries</summary>
+            <table class="mini-table mt-2.5">
               <thead><tr><th>Date</th><th>Weight</th><th>Body fat</th><th></th></tr></thead>
               <tbody>${metricsRes.metrics.map((m) => html`
                 <tr><td>${formatDate(m.recorded_on)}</td><td>${m.weight_kg} kg</td><td>${m.body_fat_pct ? `${m.body_fat_pct}%` : '—'}</td>
-                <td style="text-align:right"><button class="icon-btn" data-del-metric="${m.id}" aria-label="Delete entry">${icon('trash', 14)}</button></td></tr>`)}
+                <td class="text-right"><button class="icon-btn" data-del-metric="${m.id}" aria-label="Delete entry">${icon('trash', 14)}</button></td></tr>`)}
               </tbody>
             </table>
           </details>` : ''}
@@ -107,7 +107,7 @@ export async function render({ el, isCurrent }) {
             <a class="pr-item" href="#/exercises/${r.exercise_id}">
               <span class="pr-rank">${i + 1}</span>
               <span class="pr-name"><strong>${r.name}</strong><small>${r.reps} reps · ${formatDate(r.performed_on, { day: 'numeric', month: 'short' })}</small></span>
-              <span class="pr-weight">${formatNumber(r.weight_kg, 1)}<small class="faint" style="font-size:13px"> kg</small></span>
+              <span class="pr-weight">${formatNumber(r.weight_kg, 1)}<small class="faint text-[13px]"> kg</small></span>
             </a>`)}</div>` : html`<p class="muted">Log exercises with a weight to start setting personal records.</p>`}
       </article>
     </section>
@@ -115,7 +115,7 @@ export async function render({ el, isCurrent }) {
     <section class="card">
       <div class="card-head"><div><h2>Workout history</h2><small class="faint" id="historyCount">${logsRes.total} workouts logged</small></div></div>
       <div id="history"></div>
-      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn btn-ghost" id="loadMore" hidden>Load more</button></div>
+      <div class="row justify-center mt-3"><button class="btn btn-ghost" id="loadMore" hidden>Load more</button></div>
     </section>`);
 
   /* ------------------------------ history list ------------------------------ */
@@ -130,7 +130,7 @@ export async function render({ el, isCurrent }) {
         <strong>${w.title}</strong>
         <small>${relativeDay(w.performed_on)} · ${w.exercise_count} exercises · ${w.total_sets} sets${w.volume_kg ? ` · ${formatNumber(w.volume_kg)} kg volume` : ''}</small>
       </span>
-      <span class="plan-cats" style="margin-right:8px">${w.categories.map((c) => html`<span class="cat-dot" data-cat="${c}" title="${titleCase(c)}"></span>`)}</span>
+      <span class="plan-cats mr-2">${w.categories.map((c) => html`<span class="cat-dot" data-cat="${c}" title="${titleCase(c)}"></span>`)}</span>
       <span class="list-meta">${w.duration_minutes} min<br /><small class="faint">${formatNumber(w.calories)} kcal</small></span>
     </button>`;
 
@@ -197,11 +197,11 @@ export async function openLogDetail(id, { onDeleted } = {}) {
           ${log.plan_name ? html`<a class="badge badge-accent" href="#/workouts/${log.plan_id}" data-close>${log.plan_name}</a>` : ''}
         </div>
         ${log.notes ? html`<p class="tip">${icon('info', 16)}<span>${log.notes}</span></p>` : ''}
-        ${log.exercises.length ? html`<div class="stack" style="gap:8px">${log.exercises.map((x) => html`
+        ${log.exercises.length ? html`<div class="stack gap-2">${log.exercises.map((x) => html`
           <div class="log-detail-ex">
             <img src="${x.image_url}" alt="" />
             <div><strong>${x.name}</strong><br /><small class="faint">${titleCase(x.category)}</small></div>
-            <div style="text-align:right"><strong>${x.sets} × ${x.reps || '—'}</strong><br /><small class="faint">${x.weight_kg ? `${formatNumber(x.weight_kg, 1)} kg` : 'bodyweight'}</small></div>
+            <div class="text-right"><strong>${x.sets} × ${x.reps || '—'}</strong><br /><small class="faint">${x.weight_kg ? `${formatNumber(x.weight_kg, 1)} kg` : 'bodyweight'}</small></div>
           </div>`)}</div>` : html`<p class="muted">No individual exercises were recorded for this workout.</p>`}
       </div>`,
     footer: html`<button class="btn btn-danger" id="delLog">${icon('trash', 16)} Delete</button><button class="btn btn-ghost" data-close>Close</button>`,

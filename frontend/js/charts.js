@@ -56,7 +56,7 @@ export function animateRings(root) {
 /* --------------------------------------------------------------- LINE */
 export function lineChart(points, { width = 640, height = 230, unit = '', formatLabel = (l) => l } = {}) {
   if (points.length < 2) {
-    return html`<p class="muted" style="padding:30px 0;text-align:center">Add at least two entries to see your trend.</p>`;
+    return html`<p class="muted py-7.5 text-center">Add at least two entries to see your trend.</p>`;
   }
   const pad = { top: 16, right: 12, bottom: 28, left: 40 };
   const values = points.map((p) => p.value);

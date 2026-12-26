@@ -105,7 +105,7 @@ What happens on delete:
 
 ## 3. Frontend (`frontend/`)
 
-There is no framework and no build step: the browser loads the ES modules directly.
+There is no framework: the browser loads the ES modules directly. Only the Tailwind CSS is built.
 
 ### Pages
 
@@ -184,6 +184,25 @@ A view may return a **cleanup function**. The router calls it before drawing the
 | `landing.css` | The home page. |
 | `auth.css` | Login and register. |
 | `app.css` | Everything inside the app, in numbered sections. |
+
+| `tailwind.css` | **Generated, not in git.** Only the Tailwind classes the frontend uses. |
+
+#### Tailwind
+
+Write Tailwind classes directly in the HTML or in the `html` templates, next to the existing ones:
+
+```html
+<div class="card mt-4 bg-surface-2 text-muted md:p-8">
+```
+
+- The setup is in `backend/styles/tailwind.css`. It gives our colours and fonts Tailwind names, such as
+  `bg-surface`, `text-accent`, `border-line` and `font-display`.
+- `npm run dev` rebuilds the file on every save, and `npm run build` builds it for production.
+- Our own stylesheets are in the `components` layer and Tailwind is in `utilities`, so a Tailwind class
+  always wins. New CSS files need the same `@layer components { }` wrapper.
+- Tailwind finds classes by scanning the source text, so write full names. ``mt-${n}`` does not work.
+- Tailwind's reset is off because `base.css` has its own. `container`, `ring`, `visible` and `sr-only` are also
+  excluded, because our CSS or templates already use those names.
 
 Colours are CSS variables at the top of `base.css`. The category colours are also in
 `CATEGORY_META` in `ui.js`, because the charts need them in JavaScript. Change both together.

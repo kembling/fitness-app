@@ -4,10 +4,15 @@
   "private": true,
   "description": "REST API for the Pulseform fitness app (Express + TypeScript + PostgreSQL)",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "dev": "npm run css && concurrently -k -n server,css \"npm:dev:server\" \"npm:css:watch\"",
+    "dev:server": "tsx watch src/server.ts",
+    "css": "tailwindcss -i styles/tailwind.css -o ../frontend/css/tailwind.css --minify",
+    "css:watch": "tailwindcss -i styles/tailwind.css -o ../frontend/css/tailwind.css --minify --watch=always",
+    "build": "npm run css && tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "db:init": "tsx src/scripts/initDb.ts",
@@ -24,11 +29,14 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }

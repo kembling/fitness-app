@@ -68,9 +68,9 @@ async function router() {
 
   // Loading skeleton while data is fetched
   render(view, html`<div class="view-loading">
-    <div class="skeleton" style="height:160px"></div>
-    <div class="grid-4">${[1, 2, 3, 4].map(() => html`<div class="skeleton" style="height:120px"></div>`)}</div>
-    <div class="skeleton" style="height:280px"></div></div>`);
+    <div class="skeleton h-40"></div>
+    <div class="grid-4">${[1, 2, 3, 4].map(() => html`<div class="skeleton h-30"></div>`)}</div>
+    <div class="skeleton h-70"></div></div>`);
   view.classList.remove('view-enter');
   window.scrollTo({ top: 0 });
 
@@ -89,7 +89,7 @@ async function router() {
         <div class="empty-icon">${icon('info', 28)}</div>
         <h2>${err.status === 404 ? 'Not found' : 'Something went wrong'}</h2>
         <p class="muted">${err.message || 'Please try again.'}</p>
-        <div class="row" style="justify-content:center">
+        <div class="row justify-center">
           <button class="btn btn-primary" id="retryBtn">Try again</button>
           <a class="btn btn-ghost" href="#/dashboard">Go to dashboard</a>
         </div>

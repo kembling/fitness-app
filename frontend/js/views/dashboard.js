@@ -74,7 +74,7 @@ export async function render({ el, isCurrent }) {
     </section>
 
     <section class="grid-main">
-      <div class="stack" style="gap:20px">
+      <div class="stack gap-5">
         <!-- Last 7 days -->
         <article class="card">
           <div class="card-head">
@@ -102,19 +102,19 @@ export async function render({ el, isCurrent }) {
                   <span class="list-meta">${w.duration_minutes} min<br /><small class="faint">${formatNumber(w.calories)} kcal</small></span>
                 </button>`)}
             </div>` : html`
-            <div class="empty-state" style="padding:24px">
+            <div class="empty-state p-6">
               <p class="muted">No workouts yet. Log your first session to start tracking.</p>
               <button class="btn btn-primary btn-sm" data-action="log-workout">Log your first workout</button>
             </div>`}
         </article>
       </div>
 
-      <div class="stack" style="gap:20px">
+      <div class="stack gap-5">
         <!-- Current plan or suggestion -->
         ${d.active_plan ? html`
           <article class="card">
             <div class="card-head"><h2>Current plan</h2>${difficultyBadge(d.active_plan.difficulty)}</div>
-            <h3 style="font-size:22px">${d.active_plan.name}</h3>
+            <h3 class="text-[22px]">${d.active_plan.name}</h3>
             <small class="faint">${d.active_plan.exercise_count} exercises · ${d.active_plan.days_per_week}× per week</small>
             <ul class="plan-preview">
               ${d.active_plan.preview.map((ex) => html`
@@ -127,8 +127,8 @@ export async function render({ el, isCurrent }) {
           </article>` : d.suggestion ? html`
           <article class="card">
             <div class="card-head"><h2>Recommended for you</h2>${difficultyBadge(d.suggestion.difficulty)}</div>
-            <h3 style="font-size:22px">${d.suggestion.name}</h3>
-            <p class="muted" style="margin:8px 0 18px">${d.suggestion.description}</p>
+            <h3 class="text-[22px]">${d.suggestion.name}</h3>
+            <p class="muted mt-2 mb-4.5">${d.suggestion.description}</p>
             <a class="btn btn-primary btn-sm" href="#/workouts/${d.suggestion.id}">View plan ${icon('arrowRight', 14)}</a>
           </article>` : ''}
 
@@ -141,13 +141,13 @@ export async function render({ el, isCurrent }) {
                 ${d.weight_change > 0 ? '+' : ''}${d.weight_change} kg</span>` : ''}
           </div>
           ${d.weights.length ? html`
-            <div class="stat-value" style="font-size:38px">${d.weights[d.weights.length - 1].weight_kg}<small>kg</small></div>
+            <div class="stat-value text-[38px]">${d.weights[d.weights.length - 1].weight_kg}<small>kg</small></div>
             ${lineChart(d.weights.map((w) => ({ label: w.recorded_on, value: w.weight_kg })), {
               width: 380, height: 170, unit: ' kg', // narrower canvas → readable labels in a small card
               formatLabel: (l) => parseDay(l).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
             })}` : html`
             <p class="muted">Track your weight on the Progress page to see your trend here.</p>
-            <a class="btn btn-soft btn-sm" style="margin-top:14px" href="#/progress">${icon('scale', 14)} Add weight</a>`}
+            <a class="btn btn-soft btn-sm mt-3.5" href="#/progress">${icon('scale', 14)} Add weight</a>`}
         </article>
 
         <!-- Exercise of the day -->
