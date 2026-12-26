@@ -5,7 +5,7 @@ import { api } from '../api.js';
 import { html, CATEGORY_META, titleCase } from '../ui.js';
 
 /** Difficulty pill:  <span class="badge badge-beginner">beginner</span> */
-export const difficultyBadge = (level) => html`<span class="badge badge-${level}">${level}</span>`;
+export const difficultyBadge = (level) => html`<span class="badge badge-${level}">${titleCase(level)}</span>`;
 
 /** Coloured category label with dot. */
 export const categoryTag = (cat) =>

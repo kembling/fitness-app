@@ -95,7 +95,7 @@ users ──< workout_plans (custom plans, user_id NULL = built-in) ──< work
 |---|---|
 | Register (goal + level), log in, log out, "demo" login, password strength meter | `register.html`, `login.html` |
 | Protected routes: the API returns 401 and `/app.html` redirects to login when signed out | `middleware/auth.ts`, `server.ts` |
-| Personal dashboard: greeting, weekly goal ring, minutes, calories, streak, 7-day chart, current plan, recent workouts, weight trend, exercise of the day | `#/dashboard` |
+| Personal dashboard: greeting, weekly goal, minutes, calories, streak, 7-day chart, current plan, recent workouts, weight trend, exercise of the day | `#/dashboard` |
 | Exercise library: 7 category chips, live search, difficulty filter, detail page with steps, tip, muscles, personal best and progress chart | `#/exercises` |
 | Workout plans: 7 built-in plans plus custom plans (create, edit, delete), set as current plan | `#/workouts` |
 | Live session: timer with pause, tap-to-complete sets, rest countdown, reps/weight, save to history. Survives a page refresh | `#/workouts/:id/session` |
@@ -138,7 +138,8 @@ fitness-app/
     └── js/
         ├── api.js               every call to the backend
         ├── ui.js                safe HTML templates, toasts, modals, icons, formatters
-        ├── charts.js            bar / line / donut / ring charts (pure SVG + CSS)
+        ├── charts.js            bar / line / donut charts (pure SVG + CSS)
+        ├── barbell.js           which plates go on the bar, and the drawing of it
         ├── store.js             shared logged-in user state
         ├── app.js               router (hash URLs → views)
         ├── auth-page.js, landing.js

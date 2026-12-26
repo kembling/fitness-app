@@ -10,8 +10,9 @@
  * Filters live in the URL, so the back button and shared links work.
  */
 import { api } from '../api.js';
-import { html, render as paint, icon, debounce, setTitle, CATEGORY_META, formatNumber, formatDate, $, $$ } from '../ui.js';
+import { html, render as paint, icon, debounce, CATEGORY_META, formatNumber, formatDate, $, $$ } from '../ui.js';
 import { lineChart } from '../charts.js';
+import { barbell, platesText } from '../barbell.js';
 import { difficultyBadge, categoryTag, emptyState } from './shared.js';
 import { openLogWorkoutModal } from './log-workout.js';
 import { openPlanBuilder } from './workouts.js';
@@ -30,11 +31,7 @@ export async function renderList({ el, query, isCurrent }) {
 
   paint(el, html`
     <div class="page-head">
-      <div>
-        <span class="eyebrow">${total} exercises · 7 categories</span>
-        <h2>Exercise library</h2>
-        <p>Step-by-step guidance for every movement. Tap any exercise for full instructions.</p>
-      </div>
+      <p>${total} exercises with step-by-step instructions.</p>
     </div>
 
     <div class="stack gap-3.5">
@@ -95,7 +92,7 @@ export async function renderList({ el, query, isCurrent }) {
             </div>
             <div class="ex-body">
               <h3>${ex.name}</h3>
-              <p class="ex-muscles">${ex.primary_muscles.join(' · ')}</p>
+              <p class="ex-muscles">${ex.primary_muscles.join(', ')}</p>
               <div class="ex-foot">${difficultyBadge(ex.difficulty)}<span>${ex.equipment}</span></div>
             </div>
           </a>`)}
@@ -143,7 +140,7 @@ function historyChart(history) {
 export async function renderDetail({ el, params, isCurrent }) {
   const { exercise: ex, plans, personal, history } = await api.exercises.get(params[0]);
   if (!isCurrent()) return;
-  setTitle(ex.name, 'Exercise Library');
+  document.title = `${ex.name} | Pulseform`;
 
   paint(el, html`
     <a class="back-link" href="#/exercises?category=${ex.category}">${icon('arrowLeft', 16)} Back to ${CATEGORY_META[ex.category].label}</a>
@@ -171,7 +168,7 @@ export async function renderDetail({ el, params, isCurrent }) {
       <article class="card">
         <div class="card-head"><h2>How to do it</h2></div>
         <ol class="steps-list">${ex.instructions.map((step) => html`<li><p>${step}</p></li>`)}</ol>
-        ${ex.tips ? html`<div class="tip mt-5.5">${icon('info', 18)}<div><strong>Coach's tip</strong><br />${ex.tips}</div></div>` : ''}
+        ${ex.tips ? html`<div class="tip mt-5.5">${icon('info', 18)}<div><strong>Tip</strong><br />${ex.tips}</div></div>` : ''}
       </article>
       <div class="stack gap-5">
         <article class="card">
@@ -186,8 +183,11 @@ export async function renderDetail({ el, params, isCurrent }) {
         <article class="card">
           <div class="card-head"><h2>Your progress</h2></div>
           ${personal.times_logged ? historyChart(history) : ''}
+          ${/^barbell/i.test(ex.equipment) && !/ or /.test(ex.equipment) && personal.best_weight >= 20 ? html`
+            <div class="mt-5">${barbell(personal.best_weight)}</div>
+            <p class="text-center">Your best, ${formatNumber(personal.best_weight, 2)} kg: ${platesText(personal.best_weight)}</p>` : ''}
           <p class="muted mt-3">${personal.times_logged
-            ? `Logged ${personal.times_logged} time${personal.times_logged === 1 ? '' : 's'}. Keep pushing for a new personal best!`
+            ? `Logged ${personal.times_logged} time${personal.times_logged === 1 ? '' : 's'}. `
             : 'You have not logged this exercise yet.'}</p>
         </article>
       </div>

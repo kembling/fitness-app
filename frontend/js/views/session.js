@@ -32,7 +32,7 @@ function formatClock(totalSeconds) {
 export async function render({ el, params, isCurrent }) {
   const { plan } = await api.workouts.plan(params[0]);
   if (!isCurrent()) return;
-  setTitle(`Live · ${plan.name}`, 'Workout Plans');
+  setTitle(plan.name, 'Workout Plans');
 
   // ---------------- state (restored from sessionStorage if present) ----------------
   const saved = JSON.parse(sessionStorage.getItem(storageKey(plan.id)) || 'null');
@@ -85,7 +85,7 @@ export async function render({ el, params, isCurrent }) {
             <div class="list-main">
               <small class="faint">Exercise ${idx + 1} of ${plan.exercises.length}</small>
               <h3>${ex.name}</h3>
-              <small class="faint">${titleCase(ex.category)} · Target ${ex.sets} × ${ex.reps} · ${ex.rest_seconds}s rest</small>
+              <small class="faint">${titleCase(ex.category)}, ${ex.sets} × ${ex.reps}, ${ex.rest_seconds} s rest</small>
             </div>
             <span class="badge badge-accent done-badge" hidden>${icon('check', 12)} Done</span>
           </div>
@@ -96,7 +96,7 @@ export async function render({ el, params, isCurrent }) {
           <div class="session-inputs">
             <div class="field"><label>Reps per set</label><input class="input" type="number" min="0" max="500" data-input="reps" /></div>
             <div class="field"><label>Weight (kg)</label><input class="input" type="number" min="0" max="1000" step="0.5" data-input="weight" /></div>
-            <a class="link self-center" href="#/exercises/${ex.exercise_id}">How to ${icon('arrowRight', 14)}</a>
+            <a class="link self-end mb-2.5" href="#/exercises/${ex.exercise_id}">How to do it</a>
           </div>
         </article>`)}
     </div>
@@ -151,7 +151,7 @@ export async function render({ el, params, isCurrent }) {
     restBox.className = 'rest-overlay';
     restBox.setAttribute('role', 'timer');
     paint(restBox, html`
-      <small class="eyebrow">Rest</small>
+      <strong>Rest</strong>
       <div class="rest-time">${formatClock(left)}</div>
       <small class="faint">Next: ${nextLabel}</small>
       <div class="row justify-center">
@@ -166,7 +166,7 @@ export async function render({ el, params, isCurrent }) {
       if (left <= 0) {
         stopRest();
         navigator.vibrate?.(200);
-        toast('Rest over — next set!', { type: 'info', duration: 2000 });
+        toast('Rest is over', { type: 'info', duration: 2000 });
         return;
       }
       $('.rest-time', restBox).textContent = formatClock(left);
@@ -195,9 +195,9 @@ export async function render({ el, params, isCurrent }) {
       const exIndex = plan.exercises.findIndex((x) => x.id === exId);
       const ex = plan.exercises[exIndex];
       const nextSet = s.done.findIndex((d) => !d);
-      const next = nextSet >= 0 ? `${ex.name} · set ${nextSet + 1}` : plan.exercises[exIndex + 1]?.name;
+      const next = nextSet >= 0 ? `${ex.name}, set ${nextSet + 1}` : plan.exercises[exIndex + 1]?.name;
       if (next) startRest(ex.rest_seconds, next);
-      else { stopRest(); toast('All sets done! 🎉', { message: 'Hit "Finish & save" to log your workout.' }); }
+      else { stopRest(); toast('All sets done', { message: 'Choose "Finish & save" to log your workout.' }); }
     }
   }, opts);
 
@@ -235,7 +235,7 @@ export async function render({ el, params, isCurrent }) {
       body: html`
         <form class="stack" id="finishForm" novalidate>
           <div class="form-alert" hidden></div>
-          <p class="muted">${doneSets()} of ${totalSets} sets completed. Nice work!</p>
+          <p class="muted">${doneSets()} of ${totalSets} sets completed.</p>
           <div class="field"><label for="fin-title">Workout name</label><input class="input" id="fin-title" name="title" value="${plan.name}" maxlength="100" /></div>
           <div class="field"><label for="fin-min">Duration (minutes)</label><input class="input" id="fin-min" type="number" name="duration_minutes" min="1" max="600" value="${minutes}" /></div>
           <div class="field"><label for="fin-notes">Notes (optional)</label><textarea class="textarea" id="fin-notes" name="notes" maxlength="500" placeholder="How did it feel?"></textarea></div>
@@ -257,7 +257,7 @@ export async function render({ el, params, isCurrent }) {
         const res = await withLoading(ev.currentTarget, () => api.progress.createLog(payload));
         sessionStorage.removeItem(storageKey(plan.id));
         m.close();
-        toast('Workout saved 🔥', { message: `${payload.duration_minutes} min · ${res.calories} kcal burned` });
+        toast('Workout saved', { message: `${payload.duration_minutes} min, ${res.calories} kcal` });
         location.hash = '#/progress';
       } catch (err) {
         const alert = $('.form-alert', m.el);

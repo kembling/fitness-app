@@ -6,34 +6,23 @@
    ===================================================================== */
 .auth-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 20px; font-stretch: 112%; }
 
 /* Left visual panel */
-.auth-visual {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 30px;
-  padding: 40px; overflow: hidden; border-right: 1px solid var(--border);
-  background: radial-gradient(circle at 30% 20%, rgba(212,255,58,.12), transparent 55%), var(--surface);
-}
-.auth-visual-art { flex: 1; display: grid; place-items: center; }
-.auth-visual-art img {
-  width: min(520px, 100%); border-radius: 28px; border: 1px solid var(--border-strong);
-  box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); animation: rise-in 900ms var(--ease) both;
-}
-.auth-visual blockquote { margin: 0; max-width: 480px; }
-.auth-visual blockquote p { font-size: 34px; line-height: 1; margin-bottom: 12px; }
-.auth-visual blockquote span { color: var(--text-muted); }
+.auth-visual { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: 32px 40px; background: var(--accent); color: var(--accent-ink); }
+.auth-visual p { font-size: 22px; line-height: 1.35; max-width: 20em; }
+.barbell { width: 100%; height: auto; }
 
 /* Right form column */
 .auth-main { display: grid; place-items: center; padding: 40px 24px; }
 .auth-brand-mobile { display: none; }
-.auth-card { width: min(420px, 100%); display: grid; gap: 18px; animation: rise-in 600ms var(--ease) both; }
-.auth-card h1 { font-size: 46px; }
-.auth-card > p.muted { margin-top: -10px; }
+.auth-card { width: min(420px, 100%); display: grid; gap: 18px; }
+.auth-card h1 { font-size: 32px; }
 .auth-switch { text-align: center; font-size: 14px; color: var(--text-muted); }
 .auth-switch a { color: var(--accent); font-weight: 600; }
 .auth-switch a:hover { text-decoration: underline; }
 
-.divider { display: flex; align-items: center; gap: 12px; color: var(--text-faint); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--text-faint); font-size: 12px; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
 /* Password strength meter: 4 bars that light up */
@@ -41,11 +30,11 @@
 .pw-meter i { height: 4px; border-radius: 4px; background: var(--surface-3); transition: background var(--t); }
 .pw-meter[data-score="1"] i:nth-child(-n+1) { background: var(--danger); }
 .pw-meter[data-score="2"] i:nth-child(-n+2) { background: var(--warning); }
-.pw-meter[data-score="3"] i:nth-child(-n+3) { background: #9be15d; }
+.pw-meter[data-score="3"] i:nth-child(-n+3) { background: #6fa886; }
 .pw-meter[data-score="4"] i { background: var(--accent); }
 .pw-hint { font-size: 12px; }
 
-.info-banner { padding: 12px 14px; border-radius: 12px; font-size: 14px; background: var(--accent-soft); border: 1px solid rgba(212,255,58,.3); color: var(--accent); }
+.info-banner { padding: 12px 14px; border-radius: 12px; font-size: 14px; background: var(--accent-soft); border: 1px solid #b9d3c4; color: var(--accent); }
 
 @media (max-width: 900px) {
   .auth-page { grid-template-columns: 1fr; }

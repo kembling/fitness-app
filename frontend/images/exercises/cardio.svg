@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="cardio exercise illustration">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2608"/><stop offset="1" stop-color="#0c0e11"/></linearGradient>
-    <radialGradient id="r" cx=".72" cy=".28" r=".7"><stop offset="0" stop-color="#D4FF3A" stop-opacity=".55"/><stop offset="1" stop-color="#D4FF3A" stop-opacity="0"/></radialGradient>
-    <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
-  </defs>
-  <rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#p)"/><rect width="600" height="400" fill="url(#r)"/>
-  <circle cx="470" cy="90" r="150" fill="none" stroke="#D4FF3A" stroke-opacity=".25" stroke-width="2"/>
-  <circle cx="470" cy="90" r="105" fill="none" stroke="#D4FF3A" stroke-opacity=".15" stroke-width="2"/>
-    <ellipse cx="300" cy="362" rx="110" ry="10" fill="#000" opacity=".35"/>
-    <g stroke="#D4FF3A" stroke-width="8" stroke-linecap="round" opacity=".85"><path d="M110 170H190M90 210H170M120 250H200"/></g>
-    <g fill="none" stroke="#F4F6F8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M312 128 L286 228 M286 228 L346 262 L330 340 M286 228 L250 292 L194 302 M308 146 L350 178 L382 144 M308 146 L264 184 L238 166"/></g>
-    <circle cx="322" cy="100" r="22" fill="#F4F6F8"/>
-    <path d="M440 300c0-14 22-30 22-30s22 16 22 30a22 22 0 0 1-44 0z" fill="#D4FF3A" opacity=".9"/></svg>
+  <rect width="600" height="400" fill="#d5eaec"/>
+    <ellipse cx="300" cy="362" rx="110" ry="10" fill="#16241d" opacity=".12"/>
+    <g stroke="#16808a" stroke-width="8" stroke-linecap="round" opacity=".85"><path d="M110 170H190M90 210H170M120 250H200"/></g>
+    <g fill="none" stroke="#16241d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M312 128 L286 228 M286 228 L346 262 L330 340 M286 228 L250 292 L194 302 M308 146 L350 178 L382 144 M308 146 L264 184 L238 166"/></g>
+    <circle cx="322" cy="100" r="22" fill="#16241d"/>
+    <path d="M440 300c0-14 22-30 22-30s22 16 22 30a22 22 0 0 1-44 0z" fill="#16808a" opacity=".9"/></svg>

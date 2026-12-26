@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="back exercise illustration">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1d2d"/><stop offset="1" stop-color="#0c0e11"/></linearGradient>
-    <radialGradient id="r" cx=".72" cy=".28" r=".7"><stop offset="0" stop-color="#4AA8FF" stop-opacity=".55"/><stop offset="1" stop-color="#4AA8FF" stop-opacity="0"/></radialGradient>
-    <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
-  </defs>
-  <rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#p)"/><rect width="600" height="400" fill="url(#r)"/>
-  <circle cx="470" cy="90" r="150" fill="none" stroke="#4AA8FF" stroke-opacity=".25" stroke-width="2"/>
-  <circle cx="470" cy="90" r="105" fill="none" stroke="#4AA8FF" stroke-opacity=".15" stroke-width="2"/>
-    <ellipse cx="300" cy="362" rx="90" ry="10" fill="#000" opacity=".35"/>
-    <path d="M160 70H440" stroke="#4AA8FF" stroke-width="12" stroke-linecap="round"/>
-    <path d="M170 70V20M430 70V20" stroke="#39404a" stroke-width="12" stroke-linecap="round"/>
-    <g fill="none" stroke="#F4F6F8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M250 76 L238 122 L276 152 M350 76 L362 122 L324 152 M276 152 H324 M300 152 V250 M300 250 L282 316 L304 352 M300 250 L322 314 L336 350"/></g>
-    <circle cx="300" cy="112" r="22" fill="#F4F6F8"/></svg>
+  <rect width="600" height="400" fill="#d9e4f3"/>
+    <ellipse cx="300" cy="362" rx="90" ry="10" fill="#16241d" opacity=".12"/>
+    <path d="M160 70H440" stroke="#1f56a6" stroke-width="12" stroke-linecap="round"/>
+    <path d="M170 70V20M430 70V20" stroke="#8b9790" stroke-width="12" stroke-linecap="round"/>
+    <g fill="none" stroke="#16241d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M250 76 L238 122 L276 152 M350 76 L362 122 L324 152 M276 152 H324 M300 152 V250 M300 250 L282 316 L304 352 M300 250 L322 314 L336 350"/></g>
+    <circle cx="300" cy="112" r="22" fill="#16241d"/></svg>

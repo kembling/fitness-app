@@ -31,9 +31,9 @@ const view = $('#view');
 const routes = [
   { path: /^\/dashboard$/, nav: 'dashboard', title: 'Dashboard', run: dashboard.render },
   { path: /^\/exercises$/, nav: 'exercises', title: 'Exercise Library', run: exercises.renderList },
-  { path: /^\/exercises\/(\d+)$/, nav: 'exercises', title: 'Exercise', crumb: 'Exercise Library', run: exercises.renderDetail },
+  { path: /^\/exercises\/(\d+)$/, nav: 'exercises', title: 'Exercise', run: exercises.renderDetail },
   { path: /^\/workouts$/, nav: 'workouts', title: 'Workout Plans', run: workouts.renderList },
-  { path: /^\/workouts\/(\d+)$/, nav: 'workouts', title: 'Workout Plan', crumb: 'Workout Plans', run: workouts.renderDetail },
+  { path: /^\/workouts\/(\d+)$/, nav: 'workouts', title: 'Workout Plan', run: workouts.renderDetail },
   { path: /^\/workouts\/(\d+)\/session$/, nav: 'workouts', title: 'Live Session', crumb: 'Workout Plans', run: session.render },
   { path: /^\/progress$/, nav: 'progress', title: 'Progress', run: progress.render },
   { path: /^\/profile$/, nav: 'profile', title: 'Profile', run: profile.render },
@@ -71,16 +71,12 @@ async function router() {
     <div class="skeleton h-40"></div>
     <div class="grid-4">${[1, 2, 3, 4].map(() => html`<div class="skeleton h-30"></div>`)}</div>
     <div class="skeleton h-70"></div></div>`);
-  view.classList.remove('view-enter');
   window.scrollTo({ top: 0 });
 
   try {
     const result = await route.run({ el: view, params, query, isCurrent: () => token === renderToken });
     if (token !== renderToken) return; // user navigated away while we were loading
     cleanup = result || null;
-    // Re-trigger the page entrance animation
-    void view.offsetWidth;
-    view.classList.add('view-enter');
   } catch (err) {
     if (token !== renderToken) return;
     console.error(err);
@@ -163,7 +159,7 @@ async function boot() {
   await router();
 
   if (parseHash().query.get('welcome')) {
-    toast(`Welcome to Pulseform, ${store.user.name.split(' ')[0]}!`, { message: 'Pick a plan below to get started.' });
+    toast(`You're in, ${store.user.name.split(' ')[0]}`, { message: 'Start with the plan suggested below, or log a workout you already did.' });
     history.replaceState(null, '', '#/dashboard');
   }
 }

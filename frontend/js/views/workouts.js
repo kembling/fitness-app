@@ -8,7 +8,7 @@
 import { api } from '../api.js';
 import {
   html, render as paint, icon, openModal, confirmDialog, toast, showFieldErrors, withLoading,
-  setTitle, titleCase, formatDate, $, $$,
+  titleCase, formatDate, $, $$,
 } from '../ui.js';
 import { difficultyBadge, emptyState, allExercises, exerciseSelect } from './shared.js';
 
@@ -22,11 +22,7 @@ export async function renderList({ el, query, isCurrent }) {
 
   paint(el, html`
     <div class="page-head">
-      <div>
-        <span class="eyebrow">Programmes</span>
-        <h2>Workout plans</h2>
-        <p>Expert-built programmes for every level — or design your own with the plan builder.</p>
-      </div>
+      <p>Follow a ready-made plan, or build your own from the exercise library.</p>
       <button class="btn btn-primary" id="newPlan">${icon('plus', 16)} Create plan</button>
     </div>
 
@@ -72,11 +68,7 @@ export async function renderList({ el, query, isCurrent }) {
             <h3>${p.name}</h3>
             <p>${p.description || 'Your custom training plan.'}</p>
             <div class="plan-cats">${p.categories.map((c) => html`<span class="cat-dot" data-cat="${c}" title="${titleCase(c)}"></span>`)}</div>
-            <div class="plan-stats">
-              <span>${icon('dumbbell', 15)} ${p.exercise_count} exercises</span>
-              <span>${icon('clock', 15)} ~${p.est_minutes} min</span>
-              <span>${icon('repeat', 15)} ${p.days_per_week}×/week</span>
-            </div>
+            <p class="plan-stats">${p.exercise_count} exercises, about ${p.est_minutes} min, ${p.days_per_week} days a week</p>
           </article>`)}
       </div>` : emptyState({
         iconHtml: icon('calendar', 26),
@@ -107,7 +99,7 @@ export async function renderList({ el, query, isCurrent }) {
 export async function renderDetail({ el, params, isCurrent }) {
   const { plan, is_active, history } = await api.workouts.plan(params[0]);
   if (!isCurrent()) return;
-  setTitle(plan.name, 'Workout Plans');
+  document.title = `${plan.name} | Pulseform`;
 
   const totalSets = plan.exercises.reduce((s, e) => s + e.sets, 0);
 
@@ -127,7 +119,7 @@ export async function renderDetail({ el, params, isCurrent }) {
         <div class="meta"><small>Exercises</small><strong>${plan.exercise_count}</strong></div>
         <div class="meta"><small>Total sets</small><strong>${totalSets}</strong></div>
         <div class="meta"><small>Session length</small><strong>~${plan.est_minutes} min</strong></div>
-        <div class="meta"><small>Completed</small><strong>${history.times_completed}×${history.last_completed ? html` <span class="faint font-normal text-[12px]">· last ${formatDate(history.last_completed, { day: 'numeric', month: 'short' })}</span>` : ''}</strong></div>
+        <div class="meta"><small>Completed</small><strong>${history.times_completed}×${history.last_completed ? html` <span class="faint font-normal text-[12px]">last ${formatDate(history.last_completed, { day: 'numeric', month: 'short' })}</span>` : ''}</strong></div>
       </div>
       <div class="row wrap">
         <a class="btn btn-primary btn-lg" href="#/workouts/${plan.id}/session">${icon('play', 16)} Start workout</a>
@@ -145,10 +137,10 @@ export async function renderDetail({ el, params, isCurrent }) {
       <div class="list">
         ${plan.exercises.map((ex, i) => html`
           <a class="plan-ex-row" href="#/exercises/${ex.exercise_id}">
-            <span class="num">${String(i + 1).padStart(2, '0')}</span>
+            <span class="num">${i + 1}</span>
             <img src="${ex.image_url}" alt="" loading="lazy" />
             <span class="list-main"><strong>${ex.name}</strong>
-              <small><span class="cat-tag" data-cat="${ex.category}"><span class="cat-dot"></span>${titleCase(ex.category)}</span> · ${ex.equipment}</small></span>
+              <small><span class="cat-tag" data-cat="${ex.category}"><span class="cat-dot"></span>${titleCase(ex.category)}</span>, ${ex.equipment}</small></span>
             <span class="sets"><strong>${ex.sets} × ${ex.reps}</strong><small>${ex.rest_seconds}s rest</small></span>
           </a>`)}
       </div>

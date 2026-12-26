@@ -4,9 +4,8 @@
  * Animations (bars growing, line drawing) are done in CSS – see app.css §4.
  *
  *   barChart([{ label: 'Mon', value: 45, tip: '45 min', highlight: true }, …])
- *   ring(75)                                    → circular progress, 75 %
  *   lineChart([{ label: '2026-01-02', value: 80.4 }, …], { unit: 'kg' })
- *   donut([{ label: 'Legs', value: 24, color: '#b07cff' }, …])
+ *   donut([{ label: 'Legs', value: 24, color: '#1f7a4a' }, …])
  */
 import { html, formatNumber } from './ui.js';
 
@@ -27,30 +26,6 @@ export function barChart(items) {
           <span class="bar-label ${d.highlight ? 'today' : ''}">${d.label}</span>
         </div>`)}
     </div>`;
-}
-
-/* --------------------------------------------------------------- RING */
-export function ring(percent, { size = 58, stroke = 6, label } = {}) {
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;                       // circumference
-  const p = Math.max(0, Math.min(percent, 100));
-  return html`
-    <div class="ring-wrap" style="width:${size}px;height:${size}px">
-      <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="${stroke}"/>
-        <circle class="ring-fg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--accent)"
-                stroke-width="${stroke}" stroke-linecap="round"
-                stroke-dasharray="${c}" stroke-dashoffset="${c}" data-target="${c * (1 - p / 100)}"/>
-      </svg>
-      <span class="ring-label">${label ?? `${Math.round(p)}%`}</span>
-    </div>`;
-}
-
-/** Rings start empty; call this after rendering to animate them to their value. */
-export function animateRings(root) {
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    root.querySelectorAll('.ring-fg').forEach((c) => { c.style.strokeDashoffset = c.dataset.target; });
-  }));
 }
 
 /* --------------------------------------------------------------- LINE */
@@ -79,11 +54,6 @@ export function lineChart(points, { width = 640, height = 230, unit = '', format
   return html`
     <div class="line-chart">
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Trend from ${points[0].value}${unit} to ${points[points.length - 1].value}${unit}">
-        <defs>
-          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#d4ff3a" stop-opacity=".28"/><stop offset="1" stop-color="#d4ff3a" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
         ${ticks.map((t) => html`
           <line class="grid-line" x1="${pad.left}" x2="${width - pad.right}" y1="${y(t)}" y2="${y(t)}"/>
           <text class="axis-label" x="${pad.left - 8}" y="${y(t) + 4}" text-anchor="end">${formatNumber(t, 1)}</text>`)}

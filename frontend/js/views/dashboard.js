@@ -6,7 +6,7 @@
  */
 import { api } from '../api.js';
 import { html, render as paint, icon, countUp, relativeDay, formatNumber, parseDay, todayISO, GOAL_LABELS, $$ } from '../ui.js';
-import { barChart, ring, animateRings, lineChart } from '../charts.js';
+import { barChart, lineChart } from '../charts.js';
 import { difficultyBadge, categoryTag } from './shared.js';
 import { openLogDetail } from './progress.js';
 
@@ -20,15 +20,14 @@ export async function render({ el, isCurrent }) {
   if (!isCurrent()) return;
 
   const firstName = d.user.name.split(' ')[0];
-  const goalPct = Math.min((d.week.workouts / d.week.goal) * 100, 100);
   const remaining = Math.max(d.week.goal - d.week.workouts, 0);
   const today = todayISO();
 
   const motivation = remaining === 0
-    ? `Weekly goal smashed — ${d.week.workouts} sessions done. Keep the momentum!`
+    ? `That's your ${d.week.goal} sessions for the week done.`
     : d.streak >= 2
-      ? `You're on a ${d.streak}-day streak. ${remaining} more session${remaining > 1 ? 's' : ''} to hit this week's goal.`
-      : `${remaining} session${remaining > 1 ? 's' : ''} to go this week. Every rep counts.`;
+      ? `${d.streak} days in a row. ${remaining} more session${remaining > 1 ? 's' : ''} and the week is done.`
+      : `${remaining} session${remaining > 1 ? 's' : ''} left this week.`;
 
   // Primary call-to-action depends on whether the user has a current plan
   const cta = d.active_plan
@@ -39,35 +38,33 @@ export async function render({ el, isCurrent }) {
     <!-- Greeting -->
     <section class="welcome">
       <div>
-        <span class="eyebrow">${parseDay(today).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</span>
         <h2>${greeting()}, ${firstName}</h2>
-        <p>${motivation}</p>
+        <p>${parseDay(today).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}. ${motivation}</p>
       </div>
       <div class="welcome-actions">
         ${cta}
-        <button class="btn btn-ghost btn-lg" data-action="log-workout">${icon('plus', 16)} Log workout</button>
       </div>
     </section>
 
     <!-- Stat cards -->
-    <section class="grid-4">
-      <article class="card card-hover stat-card">
-        <div class="stat-top"><span class="stat-label">Workouts this week</span>${ring(goalPct)}</div>
+    <section class="card stat-strip">
+      <article class="stat-card">
+        <span class="stat-label">Workouts this week</span>
         <div class="stat-value"><span data-count="${d.week.workouts}">0</span><small>/ ${d.week.goal}</small></div>
-        <div class="stat-foot">${remaining ? `${remaining} to reach your weekly goal` : 'Weekly goal reached 🎉'}</div>
+        <div class="stat-foot">${remaining ? `${remaining} to reach your weekly goal` : 'Weekly goal reached'}</div>
       </article>
-      <article class="card card-hover stat-card" style="--glow: var(--c-back)">
-        <div class="stat-top"><span class="stat-label">Active minutes</span><span class="stat-icon">${icon('clock', 20)}</span></div>
+      <article class="stat-card">
+        <span class="stat-label">Active minutes</span>
         <div class="stat-value"><span data-count="${d.week.minutes}">0</span><small>min</small></div>
-        <div class="stat-foot">This week (Mon – Sun)</div>
+        <div class="stat-foot">This week, Monday to Sunday</div>
       </article>
-      <article class="card card-hover stat-card" style="--glow: var(--c-chest)">
-        <div class="stat-top"><span class="stat-label">Calories burned</span><span class="stat-icon">${icon('flame', 20)}</span></div>
+      <article class="stat-card">
+        <span class="stat-label">Calories burned</span>
         <div class="stat-value"><span data-count="${d.week.calories}">0</span><small>kcal</small></div>
         <div class="stat-foot">Estimated from your sessions</div>
       </article>
-      <article class="card card-hover stat-card" style="--glow: var(--c-arms)">
-        <div class="stat-top"><span class="stat-label">Current streak</span><span class="stat-icon">${icon('bolt', 20)}</span></div>
+      <article class="stat-card">
+        <span class="stat-label">Current streak</span>
         <div class="stat-value"><span data-count="${d.streak}">0</span><small>${d.streak === 1 ? 'day' : 'days'}</small></div>
         <div class="stat-foot">${d.streak ? 'Train today to keep it going' : 'Log a workout to start a streak'}</div>
       </article>
@@ -79,7 +76,7 @@ export async function render({ el, isCurrent }) {
         <article class="card">
           <div class="card-head">
             <div><h2>Activity</h2><small class="faint">Minutes trained, last 7 days</small></div>
-            <a class="link" href="#/progress">Full progress ${icon('arrowRight', 14)}</a>
+            <a class="link" href="#/progress">Full progress</a>
           </div>
           ${barChart(d.last7.map((day) => ({
             label: parseDay(day.day).toLocaleDateString(undefined, { weekday: 'short' }),
@@ -91,14 +88,13 @@ export async function render({ el, isCurrent }) {
 
         <!-- Recent workouts -->
         <article class="card">
-          <div class="card-head"><h2>Recent workouts</h2><a class="link" href="#/progress">View all ${icon('arrowRight', 14)}</a></div>
+          <div class="card-head"><h2>Recent workouts</h2><a class="link" href="#/progress">View all</a></div>
           ${d.recent.length ? html`
             <div class="list">
               ${d.recent.map((w) => html`
                 <button class="list-row" data-log="${w.id}">
-                  <span class="list-icon">${icon('dumbbell', 20)}</span>
                   <span class="list-main"><strong>${w.title}</strong>
-                    <small>${relativeDay(w.performed_on)} · ${w.exercise_count} exercise${w.exercise_count === 1 ? '' : 's'}</small></span>
+                    <small>${relativeDay(w.performed_on)}, ${w.exercise_count} exercise${w.exercise_count === 1 ? '' : 's'}</small></span>
                   <span class="list-meta">${w.duration_minutes} min<br /><small class="faint">${formatNumber(w.calories)} kcal</small></span>
                 </button>`)}
             </div>` : html`
@@ -115,7 +111,7 @@ export async function render({ el, isCurrent }) {
           <article class="card">
             <div class="card-head"><h2>Current plan</h2>${difficultyBadge(d.active_plan.difficulty)}</div>
             <h3 class="text-[22px]">${d.active_plan.name}</h3>
-            <small class="faint">${d.active_plan.exercise_count} exercises · ${d.active_plan.days_per_week}× per week</small>
+            <small class="faint">${d.active_plan.exercise_count} exercises, ${d.active_plan.days_per_week} days a week</small>
             <ul class="plan-preview">
               ${d.active_plan.preview.map((ex) => html`
                 <li><span><span class="cat-dot" data-cat="${ex.category}"></span>${ex.name}</span><span class="faint">${ex.sets} × ${ex.reps}</span></li>`)}
@@ -126,10 +122,10 @@ export async function render({ el, isCurrent }) {
             </div>
           </article>` : d.suggestion ? html`
           <article class="card">
-            <div class="card-head"><h2>Recommended for you</h2>${difficultyBadge(d.suggestion.difficulty)}</div>
+            <div class="card-head"><h2>A plan for your level</h2>${difficultyBadge(d.suggestion.difficulty)}</div>
             <h3 class="text-[22px]">${d.suggestion.name}</h3>
             <p class="muted mt-2 mb-4.5">${d.suggestion.description}</p>
-            <a class="btn btn-primary btn-sm" href="#/workouts/${d.suggestion.id}">View plan ${icon('arrowRight', 14)}</a>
+            <a class="btn btn-primary btn-sm" href="#/workouts/${d.suggestion.id}">View plan</a>
           </article>` : ''}
 
         <!-- Body weight -->
@@ -137,7 +133,7 @@ export async function render({ el, isCurrent }) {
           <div class="card-head">
             <div><h2>Body weight</h2><small class="faint">${GOAL_LABELS[d.user.goal] || ''}</small></div>
             ${d.weight_change !== null ? html`
-              <span class="badge ${d.weight_change <= 0 ? 'badge-beginner' : 'badge-intermediate'}">
+              <span class="badge">
                 ${d.weight_change > 0 ? '+' : ''}${d.weight_change} kg</span>` : ''}
           </div>
           ${d.weights.length ? html`
@@ -155,7 +151,7 @@ export async function render({ el, isCurrent }) {
           <a class="card card-hover featured" href="#/exercises/${d.featured.id}">
             <img src="${d.featured.image_url}" alt="${d.featured.name}" />
             <div class="featured-body">
-              <span class="eyebrow">Exercise of the day</span>
+              <small class="faint">Exercise of the day</small>
               <h3>${d.featured.name}</h3>
               <p>${d.featured.description}</p>
               <div class="row">${categoryTag(d.featured.category)} ${difficultyBadge(d.featured.difficulty)}</div>
@@ -164,9 +160,8 @@ export async function render({ el, isCurrent }) {
       </div>
     </section>`);
 
-  // Animations: count the numbers up and fill the ring
+  // Count the numbers up
   $$('[data-count]', el).forEach((n) => countUp(n, Number(n.dataset.count)));
-  animateRings(el);
 
   // Clicking a recent workout opens its details
   $$('[data-log]', el).forEach((row) =>

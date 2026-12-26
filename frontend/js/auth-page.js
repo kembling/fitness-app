@@ -7,7 +7,8 @@
  *        If the server rejects, show its message (and per-field errors).
  */
 import { api } from './api.js';
-import { showFieldErrors, formValues, withLoading } from './ui.js';
+import { showFieldErrors, formValues, withLoading, render } from './ui.js';
+import { barbell } from './barbell.js';
 
 const alertBox = document.getElementById('formAlert');
 const loginForm = document.getElementById('loginForm');
@@ -27,6 +28,10 @@ const hideAlert = () => { alertBox.hidden = true; };
 /** Where to go after logging in (keeps a deep link like #/workouts/3). */
 const nextUrl = () => '/app.html' + (params.get('next') ? `#${params.get('next')}` : '#/dashboard');
 
+// A loaded bar on the green panel
+const authBar = document.getElementById('authBar');
+if (authBar) render(authBar, barbell(Number(authBar.dataset.kg)));
+
 // ---- Show / hide password -------------------------------------------
 document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -34,7 +39,7 @@ document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
     const show = input.type === 'password';
     input.type = show ? 'text' : 'password';
     btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    btn.textContent = show ? '🙈' : '👁';
+    btn.textContent = show ? 'Hide' : 'Show';
   });
 });
 
@@ -60,7 +65,7 @@ async function handleSubmit(form, isRegister) {
   const button = form.querySelector('[type="submit"]');
   try {
     await withLoading(button, () => (isRegister ? api.auth.register(values) : api.auth.login(values)));
-    button.textContent = isRegister ? 'Account created ✓' : 'Welcome back ✓';
+    button.textContent = isRegister ? 'Account created' : 'Logged in';
     location.href = isRegister ? '/app.html#/dashboard?welcome=1' : nextUrl();
   } catch (err) {
     showAlert(err.message);

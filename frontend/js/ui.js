@@ -60,8 +60,8 @@ export function setTitle(title, crumb) {
   const t = $('#pageTitle');
   if (t) t.textContent = title;
   const c = $('#pageCrumb');
-  if (c) c.textContent = crumb || 'Pulseform';
-  document.title = `${title} — Pulseform`;
+  if (c) c.textContent = crumb || '';
+  document.title = `${title} | Pulseform`;
 }
 
 /* ===================================================================
@@ -108,7 +108,7 @@ export function icon(name, size = 18) {
 
 /* ===================================================================
    3. TOASTS
-   toast('Workout saved', { type: 'success', message: '45 min · 320 kcal' })
+   toast('Workout saved', { type: 'success', message: '45 min, 320 kcal' })
    =================================================================== */
 export function toast(title, { type = 'success', message = '', duration = 3500 } = {}) {
   let host = $('.toast-host');
@@ -267,13 +267,13 @@ export const GOAL_LABELS = {
 };
 
 export const CATEGORY_META = {
-  chest: { label: 'Chest', color: '#ff6b4a' },
-  back: { label: 'Back', color: '#4aa8ff' },
-  legs: { label: 'Legs', color: '#b07cff' },
-  arms: { label: 'Arms', color: '#ffb020' },
-  shoulders: { label: 'Shoulders', color: '#2ed3b7' },
-  abs: { label: 'Abs', color: '#ff5c8a' },
-  cardio: { label: 'Cardio', color: '#d4ff3a' },
+  chest: { label: 'Chest', color: '#c5282f' },
+  back: { label: 'Back', color: '#1f56a6' },
+  legs: { label: 'Legs', color: '#1f7a4a' },
+  arms: { label: 'Arms', color: '#c98a00' },
+  shoulders: { label: 'Shoulders', color: '#7a4fa3' },
+  abs: { label: 'Abs', color: '#cf5a22' },
+  cardio: { label: 'Cardio', color: '#16808a' },
 };
 
 /** Initials for avatars: "Alex Morgan" → "AM" */

@@ -3,37 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create account — Pulseform</title>
+  <title>Create account | Pulseform</title>
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" />
   <link rel="stylesheet" href="/css/tailwind.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/auth.css" />
 </head>
 <body class="auth-page">
-  <aside class="auth-visual" aria-hidden="true">
-    <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="34" height="34" /><span>Pulseform</span></a>
-    <div class="auth-visual-art"><img src="/images/exercises/cardio.svg" alt="" /></div>
-    <blockquote>
-      <p class="display">Your strongest self is built one session at a time.</p>
-      <span>Join free and get a personalised plan in under a minute.</span>
-    </blockquote>
+  <aside class="auth-visual">
+    <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="30" height="30" /><span>Pulseform</span></a>
+    <div id="authBar" data-kg="60"></div>
+    <p>Everyone’s first entry is lighter than they’d like. Write it down anyway.</p>
   </aside>
 
   <main class="auth-main">
     <a href="/" class="brand auth-brand-mobile"><img src="/images/logo.svg" alt="" width="30" height="30" /><span>Pulseform</span></a>
     <div class="auth-card">
-      <h1 class="display">Create your account</h1>
-      <p class="muted">Start tracking your training today. It's free.</p>
+      <h1>Create an account</h1>
 
       <div class="form-alert" id="formAlert" role="alert" hidden></div>
 
       <form id="registerForm" class="stack" novalidate>
         <div class="field">
           <label for="name">Full name</label>
-          <input class="input" type="text" id="name" name="name" autocomplete="name" placeholder="Alex Morgan" required minlength="2" maxlength="80" />
+          <input class="input" type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="80" />
         </div>
         <div class="field">
           <label for="email">Email</label>
@@ -43,7 +39,7 @@
           <label for="password">Password</label>
           <div class="input-wrap">
             <input class="input" type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" />
-            <button type="button" class="toggle-pw" aria-label="Show password" data-toggle-pw>👁</button>
+            <button type="button" class="toggle-pw" aria-label="Show password" data-toggle-pw>Show</button>
           </div>
           <!-- Live password strength meter (auth-page.js) -->
           <div class="pw-meter" id="pwMeter" data-score="0"><i></i><i></i><i></i><i></i></div>

@@ -105,7 +105,7 @@ export async function openLogWorkoutModal({ onSaved, preset = {} } = {}) {
     try {
       const res = await withLoading(e.currentTarget, () => api.progress.createLog(data));
       m.close();
-      toast('Workout logged 💪', { message: `${data.duration_minutes} min · ${res.calories} kcal` });
+      toast('Workout saved', { message: `${data.duration_minutes} min, ${res.calories} kcal` });
       onSaved?.();
     } catch (err) {
       alert.textContent = err.message;

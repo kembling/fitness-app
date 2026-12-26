@@ -111,7 +111,7 @@ There is no framework: the browser loads the ES modules directly. Only the Tailw
 
 | File | What it does |
 |---|---|
-| `index.html` + `js/landing.js` | Public home page: mobile menu, scroll effects, and a dashboard shortcut for logged-in visitors. |
+| `index.html` + `js/landing.js` | Public home page: the example workout that loads the bar, and a shortcut for logged-in visitors. |
 | `login.html`, `register.html` + `js/auth-page.js` | One script serves both forms. It detects which form is on the page. |
 | `app.html` + `js/app.js` | The logged-in app: a fixed sidebar and top bar around `<main id="view">`. |
 | `404.html` | Shown for unknown URLs. |
@@ -122,7 +122,8 @@ There is no framework: the browser loads the ES modules directly. Only the Tailw
 |---|---|
 | `api.js` | The only file that calls the backend. A 401 inside the app redirects to the login page. |
 | `ui.js` | Safe templates, icons, toasts, modals, form helpers and formatters. |
-| `charts.js` | Bar, ring, line and donut charts without a library. |
+| `charts.js` | Bar, line and donut charts without a library. |
+| `barbell.js` | Works out the plates for a weight on a 20 kg bar and draws it. Used on the home, login and exercise pages. |
 | `store.js` | Holds the logged-in user and notifies subscribers, so the sidebar updates after a profile change. |
 | `app.js` | The router, the sidebar and the global "Log workout" button. |
 

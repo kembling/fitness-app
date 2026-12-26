@@ -3,32 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Log in — Pulseform</title>
+  <title>Log in | Pulseform</title>
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" />
   <link rel="stylesheet" href="/css/tailwind.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/auth.css" />
 </head>
 <body class="auth-page">
   <!-- Left: brand visual (hidden on small screens) -->
-  <aside class="auth-visual" aria-hidden="true">
-    <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="34" height="34" /><span>Pulseform</span></a>
-    <div class="auth-visual-art"><img src="/images/exercises/legs.svg" alt="" /></div>
-    <blockquote>
-      <p class="display">"Discipline is choosing what you want most over what you want now."</p>
-      <span>Welcome back — let's pick up where you left off.</span>
-    </blockquote>
+  <aside class="auth-visual">
+    <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="30" height="30" /><span>Pulseform</span></a>
+    <div id="authBar" data-kg="100"></div>
+    <p>Your last session is where you left it.</p>
   </aside>
 
   <!-- Right: the form -->
   <main class="auth-main">
     <a href="/" class="brand auth-brand-mobile"><img src="/images/logo.svg" alt="" width="30" height="30" /><span>Pulseform</span></a>
     <div class="auth-card">
-      <h1 class="display">Welcome back</h1>
-      <p class="muted">Log in to continue your training.</p>
+      <h1>Log in</h1>
 
       <div class="form-alert" id="formAlert" role="alert" hidden></div>
 
@@ -41,16 +37,16 @@
           <label for="password">Password</label>
           <div class="input-wrap">
             <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
-            <button type="button" class="toggle-pw" aria-label="Show password" data-toggle-pw>👁</button>
+            <button type="button" class="toggle-pw" aria-label="Show password" data-toggle-pw>Show</button>
           </div>
         </div>
         <button type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
       </form>
 
       <div class="divider"><span>or</span></div>
-      <button type="button" class="btn btn-ghost btn-block" id="demoBtn">Explore with the demo account</button>
+      <button type="button" class="btn btn-ghost btn-block" id="demoBtn">Use the demo account</button>
 
-      <p class="auth-switch">New to Pulseform? <a href="/register.html">Create an account</a></p>
+      <p class="auth-switch">No account yet? <a href="/register.html">Create one</a></p>
     </div>
   </main>
 

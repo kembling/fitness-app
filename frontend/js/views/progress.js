@@ -31,35 +31,26 @@ export async function render({ el, isCurrent }) {
   const rerender = () => render({ el, isCurrent });
 
   paint(el, html`
-    <div class="page-head">
-      <div>
-        <span class="eyebrow">Your journey</span>
-        <h2>Progress</h2>
-        <p>Every session you log feeds these numbers. Consistency wins.</p>
-      </div>
-      <button class="btn btn-primary" data-action="log-workout">${icon('plus', 16)} Log workout</button>
-    </div>
-
-    <section class="grid-4">
+    <section class="card stat-strip">
       ${[
-        ['Total workouts', t.workouts, '', 'dumbbell', 'var(--accent)'],
-        ['Time trained', Math.round(t.minutes / 60 * 10) / 10, 'hrs', 'clock', 'var(--c-back)'],
-        ['Calories burned', t.calories, 'kcal', 'flame', 'var(--c-chest)'],
-        ['Avg. session', t.avg_minutes, 'min', 'target', 'var(--c-legs)'],
-      ].map(([label, value, unit, ic, color]) => html`
-        <article class="card card-hover stat-card" style="--glow:${color}">
-          <div class="stat-top"><span class="stat-label">${label}</span><span class="stat-icon">${icon(ic, 20)}</span></div>
+        ['Total workouts', t.workouts, ''],
+        ['Time trained', Math.round(t.minutes / 60 * 10) / 10, 'hours'],
+        ['Calories burned', t.calories, 'kcal'],
+        ['Average session', t.avg_minutes, 'min'],
+      ].map(([label, value, unit]) => html`
+        <article class="stat-card">
+          <span class="stat-label">${label}</span>
           <div class="stat-value">${formatNumber(value, 1)}<small>${unit}</small></div>
         </article>`)}
     </section>
 
     <section class="grid-2">
       <article class="card">
-        <div class="card-head"><div><h2>Weekly consistency</h2><small class="faint">Workouts per week, last 8 weeks</small></div></div>
+        <div class="card-head"><div><h2>Workouts per week</h2><small class="faint">Last 8 weeks</small></div></div>
         ${barChart(stats.weekly.map((w, i) => ({
           label: i === stats.weekly.length - 1 ? 'This wk' : formatDate(w.week_start, { day: 'numeric', month: 'short' }),
           value: w.workouts,
-          tip: w.workouts ? `${w.workouts}× · ${w.minutes}m` : '',
+          tip: w.workouts ? `${w.workouts}` : '',
           highlight: i === stats.weekly.length - 1,
         })))}
       </article>
@@ -75,7 +66,7 @@ export async function render({ el, isCurrent }) {
           <div><h2>Body weight</h2><small class="faint">${weights.length} entr${weights.length === 1 ? 'y' : 'ies'}</small></div>
           ${weights.length >= 2 ? (() => {
             const diff = +(weights[weights.length - 1].weight_kg - weights[0].weight_kg).toFixed(1);
-            return html`<span class="badge ${diff <= 0 ? 'badge-beginner' : 'badge-intermediate'}">${diff > 0 ? '+' : ''}${diff} kg overall</span>`;
+            return html`<span class="badge">${diff > 0 ? '+' : ''}${diff} kg overall</span>`;
           })() : ''}
         </div>
         ${lineChart(weights.map((w) => ({ label: w.recorded_on, value: w.weight_kg })), {
@@ -101,14 +92,14 @@ export async function render({ el, isCurrent }) {
       </article>
 
       <article class="card">
-        <div class="card-head"><h2>Personal records</h2>${icon('trophy', 20)}</div>
+        <div class="card-head"><h2>Personal records</h2></div>
         ${stats.records.length ? html`
           <div class="pr-list">${stats.records.map((r, i) => html`
             <a class="pr-item" href="#/exercises/${r.exercise_id}">
               <span class="pr-rank">${i + 1}</span>
-              <span class="pr-name"><strong>${r.name}</strong><small>${r.reps} reps · ${formatDate(r.performed_on, { day: 'numeric', month: 'short' })}</small></span>
+              <span class="pr-name"><strong>${r.name}</strong><small>${r.reps} reps, ${formatDate(r.performed_on, { day: 'numeric', month: 'short' })}</small></span>
               <span class="pr-weight">${formatNumber(r.weight_kg, 1)}<small class="faint text-[13px]"> kg</small></span>
-            </a>`)}</div>` : html`<p class="muted">Log exercises with a weight to start setting personal records.</p>`}
+            </a>`)}</div>` : html`<p class="muted">Log an exercise with a weight and your best lifts will be listed here.</p>`}
       </article>
     </section>
 
@@ -125,10 +116,9 @@ export async function render({ el, isCurrent }) {
 
   const historyRow = (w) => html`
     <button class="list-row" data-log="${w.id}">
-      <span class="list-icon">${icon('dumbbell', 20)}</span>
       <span class="list-main">
         <strong>${w.title}</strong>
-        <small>${relativeDay(w.performed_on)} · ${w.exercise_count} exercises · ${w.total_sets} sets${w.volume_kg ? ` · ${formatNumber(w.volume_kg)} kg volume` : ''}</small>
+        <small>${relativeDay(w.performed_on)}, ${w.exercise_count} exercises, ${w.total_sets} sets${w.volume_kg ? `, ${formatNumber(w.volume_kg)} kg lifted in total` : ''}</small>
       </span>
       <span class="plan-cats mr-2">${w.categories.map((c) => html`<span class="cat-dot" data-cat="${c}" title="${titleCase(c)}"></span>`)}</span>
       <span class="list-meta">${w.duration_minutes} min<br /><small class="faint">${formatNumber(w.calories)} kcal</small></span>

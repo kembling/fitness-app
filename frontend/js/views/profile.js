@@ -11,7 +11,7 @@ import { api } from '../api.js';
 import { store } from '../store.js';
 import {
   html, render as paint, icon, openModal, confirmDialog, toast, showFieldErrors, withLoading,
-  initials, formatDate, formatNumber, GOAL_LABELS, $,
+  initials, titleCase, formatDate, formatNumber, GOAL_LABELS, $,
 } from '../ui.js';
 
 /** BMI = weight(kg) / height(m)²  with the standard WHO categories. */
@@ -38,7 +38,7 @@ export async function render({ el, isCurrent }) {
           <small class="faint">${user.email}</small>
         </div>
         <div class="row wrap justify-center">
-          <span class="badge badge-${user.fitness_level}">${user.fitness_level}</span>
+          <span class="badge badge-${user.fitness_level}">${titleCase(user.fitness_level)}</span>
           <span class="badge">${GOAL_LABELS[user.goal]}</span>
         </div>
         ${user.bio ? html`<p class="muted text-[14px]">${user.bio}</p>` : ''}
