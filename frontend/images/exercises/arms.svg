@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="arms exercise illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1f08"/><stop offset="1" stop-color="#0c0e11"/></linearGradient>
+    <radialGradient id="r" cx=".72" cy=".28" r=".7"><stop offset="0" stop-color="#FFB020" stop-opacity=".55"/><stop offset="1" stop-color="#FFB020" stop-opacity="0"/></radialGradient>
+    <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#p)"/><rect width="600" height="400" fill="url(#r)"/>
+  <circle cx="470" cy="90" r="150" fill="none" stroke="#FFB020" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="470" cy="90" r="105" fill="none" stroke="#FFB020" stroke-opacity=".15" stroke-width="2"/>
+    <ellipse cx="300" cy="362" rx="90" ry="10" fill="#000" opacity=".35"/>
+    <g fill="none" stroke="#F4F6F8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M300 122 V240 M300 240 L272 350 M300 240 L328 350 M300 136 L256 200 L250 144 M300 136 L344 202 L350 262"/></g>
+    <circle cx="300" cy="96" r="22" fill="#F4F6F8"/>
+    <g stroke="#FFB020" stroke-linecap="round"><path d="M232 138H268" stroke-width="8"/><path d="M230 126v24M270 126v24" stroke-width="12"/></g><g stroke="#FFB020" stroke-linecap="round"><path d="M334 270H370" stroke-width="8"/><path d="M332 258v24M372 258v24" stroke-width="12"/></g></svg>

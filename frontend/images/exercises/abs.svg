@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="abs exercise illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0f19"/><stop offset="1" stop-color="#0c0e11"/></linearGradient>
+    <radialGradient id="r" cx=".72" cy=".28" r=".7"><stop offset="0" stop-color="#FF5C8A" stop-opacity=".55"/><stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/></radialGradient>
+    <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#p)"/><rect width="600" height="400" fill="url(#r)"/>
+  <circle cx="470" cy="90" r="150" fill="none" stroke="#FF5C8A" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="470" cy="90" r="105" fill="none" stroke="#FF5C8A" stroke-opacity=".15" stroke-width="2"/>
+    <path d="M90 334H510" stroke="#39404a" stroke-width="10" stroke-linecap="round"/>
+    <rect x="130" y="326" width="340" height="10" rx="5" fill="#FF5C8A" opacity=".55"/>
+    <g fill="none" stroke="#F4F6F8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M310 314 L370 250 L430 316 M310 314 L222 268 M232 262 L196 240 L214 214"/></g>
+    <circle cx="206" cy="250" r="22" fill="#F4F6F8"/>
+    <path d="M150 200q20-30 50-36M146 230q14-12 30-16" stroke="#FF5C8A" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/></svg>

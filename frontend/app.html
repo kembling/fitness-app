@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulseform</title>
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<!--
+  The app shell. This page is a "single-page application": the sidebar and
+  top bar stay, and js/app.js swaps the content of <main id="view"> when the
+  URL hash changes (#/dashboard, #/exercises, #/workouts/3 …).
+  The server only sends this page to logged-in users (see server.ts).
+-->
+<body class="app">
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="app-shell">
+    <!-- ============================ SIDEBAR ============================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-top">
+        <a href="#/dashboard" class="brand"><img src="/images/logo.svg" alt="" width="32" height="32" /><span>Pulseform</span></a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="App">
+        <span class="side-label">Menu</span>
+        <!-- icons are injected by app.js so they share the same icon set -->
+        <a href="#/dashboard" data-route="dashboard" data-icon="dashboard"><span>Dashboard</span></a>
+        <a href="#/exercises" data-route="exercises" data-icon="dumbbell"><span>Exercises</span></a>
+        <a href="#/workouts" data-route="workouts" data-icon="calendar"><span>Workouts</span></a>
+        <a href="#/progress" data-route="progress" data-icon="chart"><span>Progress</span></a>
+        <span class="side-label">Account</span>
+        <a href="#/profile" data-route="profile" data-icon="user"><span>Profile</span></a>
+      </nav>
+
+      <!-- Promo card: quick action -->
+      <div class="side-card">
+        <div class="side-card-title">Ready to train?</div>
+        <p>Log a session in seconds and keep your streak alive.</p>
+        <button class="btn btn-primary btn-sm btn-block" data-action="log-workout">+ Log workout</button>
+      </div>
+
+      <div class="side-user">
+        <a href="#/profile" class="side-user-info">
+          <span class="avatar" id="sideAvatar">–</span>
+          <span class="side-user-text"><strong id="sideName">Loading…</strong><small id="sideEmail"></small></span>
+        </a>
+        <button class="icon-btn" id="logoutBtn" aria-label="Log out" title="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================ MAIN ============================== -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="topbar-crumb" id="pageCrumb">Pulseform</span>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm topbar-log" data-action="log-workout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Log workout</span>
+          </button>
+          <a href="#/profile" class="avatar avatar-lg" id="topAvatar" aria-label="Your profile">–</a>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Quick navigation">
+    <a href="#/dashboard" data-route="dashboard" data-icon="dashboard"><span>Home</span></a>
+    <a href="#/exercises" data-route="exercises" data-icon="dumbbell"><span>Library</span></a>
+    <a href="#/workouts" data-route="workouts" data-icon="calendar"><span>Plans</span></a>
+    <a href="#/progress" data-route="progress" data-icon="chart"><span>Progress</span></a>
+    <a href="#/profile" data-route="profile" data-icon="user"><span>Profile</span></a>
+  </nav>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

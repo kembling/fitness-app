@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create account — Pulseform</title>
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+<body class="auth-page">
+  <aside class="auth-visual" aria-hidden="true">
+    <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="34" height="34" /><span>Pulseform</span></a>
+    <div class="auth-visual-art"><img src="/images/exercises/cardio.svg" alt="" /></div>
+    <blockquote>
+      <p class="display">Your strongest self is built one session at a time.</p>
+      <span>Join free and get a personalised plan in under a minute.</span>
+    </blockquote>
+  </aside>
+
+  <main class="auth-main">
+    <a href="/" class="brand auth-brand-mobile"><img src="/images/logo.svg" alt="" width="30" height="30" /><span>Pulseform</span></a>
+    <div class="auth-card">
+      <h1 class="display">Create your account</h1>
+      <p class="muted">Start tracking your training today. It's free.</p>
+
+      <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+      <form id="registerForm" class="stack" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input" type="text" id="name" name="name" autocomplete="name" placeholder="Alex Morgan" required minlength="2" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" />
+            <button type="button" class="toggle-pw" aria-label="Show password" data-toggle-pw>👁</button>
+          </div>
+          <!-- Live password strength meter (auth-page.js) -->
+          <div class="pw-meter" id="pwMeter" data-score="0"><i></i><i></i><i></i><i></i></div>
+          <span class="pw-hint faint" id="pwHint">Use 8+ characters with letters and numbers.</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="goal">Main goal</label>
+            <select class="select" id="goal" name="goal">
+              <option value="general_fitness">General fitness</option>
+              <option value="build_muscle">Build muscle</option>
+              <option value="lose_weight">Lose weight</option>
+              <option value="get_stronger">Get stronger</option>
+              <option value="improve_endurance">Improve endurance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fitness_level">Experience</label>
+            <select class="select" id="fitness_level" name="fitness_level">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="/login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <script type="module" src="/js/auth-page.js"></script>
+</body>
+</html>

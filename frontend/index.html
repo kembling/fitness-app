@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulseform — Train with intent</title>
+  <meta name="description" content="Pulseform is your personal training studio: guided workout plans, a full exercise library and progress tracking in one place." />
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  <!-- Typography: Barlow Condensed for athletic headlines, Inter for readable body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body class="landing">
+  <!-- ============================ NAVIGATION ============================ -->
+  <header class="site-nav" id="siteNav">
+    <div class="container row-between">
+      <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="32" height="32" /><span>Pulseform</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#library">Library</a>
+        <a href="#how">How it works</a>
+        <span class="nav-actions" data-guest>
+          <a href="/login.html" class="btn btn-ghost btn-sm">Log in</a>
+          <a href="/register.html" class="btn btn-primary btn-sm">Start free</a>
+        </span>
+        <span class="nav-actions" data-member hidden>
+          <a href="/app.html#/dashboard" class="btn btn-primary btn-sm">Open dashboard</a>
+        </span>
+      </nav>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =============================== HERO =============================== -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Your personal training studio</span>
+          <h1 class="display hero-title">Train with intent.<br /><span class="accent">Watch it add up.</span></h1>
+          <p class="hero-sub">Structured workout plans, a 35-move exercise library and progress tracking that turns every set into momentum. Built for people who want results, not noise.</p>
+          <div class="row wrap hero-cta">
+            <a href="/register.html" class="btn btn-primary btn-lg">Create your free account</a>
+            <a href="/login.html?demo=1" class="btn btn-ghost btn-lg">Try the demo</a>
+          </div>
+          <ul class="hero-proof">
+            <li><strong>35</strong><span>guided exercises</span></li>
+            <li><strong>7</strong><span>muscle categories</span></li>
+            <li><strong>7</strong><span>expert-built plans</span></li>
+          </ul>
+        </div>
+
+        <!-- Decorative product preview built purely with HTML/CSS -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="mock mock-main">
+            <div class="row-between"><span class="mock-label">This week</span><span class="badge badge-accent">On track</span></div>
+            <div class="mock-big">4<span>/5</span></div>
+            <div class="mock-bars">
+              <i style="--h:40%"></i><i style="--h:72%"></i><i style="--h:0%"></i><i style="--h:88%"></i><i style="--h:55%"></i><i style="--h:96%" class="on"></i><i style="--h:0%"></i>
+            </div>
+            <div class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          </div>
+          <div class="mock mock-ring">
+            <div class="ring"><span>82%</span></div>
+            <div><div class="mock-label">Weekly goal</div><div class="mock-strong">2 sessions to go</div></div>
+          </div>
+          <div class="mock mock-streak">
+            <span class="flame">🔥</span>
+            <div><div class="mock-strong">12-day streak</div><div class="mock-label">Personal best</div></div>
+          </div>
+          <div class="mock mock-pr">
+            <div class="mock-label">New PR · Back squat</div>
+            <div class="mock-strong">92.5 kg <em>+5 kg</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= FEATURES ============================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Everything in one place</span>
+          <h2 class="display">Built like a coach.<br />Feels like an app.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal"><div class="feature-icon">◎</div><h3>Personal dashboard</h3><p>Your week at a glance: sessions, minutes, calories, streak and your current plan.</p></article>
+          <article class="feature reveal"><div class="feature-icon">▤</div><h3>Exercise library</h3><p>Step-by-step instructions, coaching tips and target muscles for every movement.</p></article>
+          <article class="feature reveal"><div class="feature-icon">≡</div><h3>Workout plans</h3><p>Beginner to advanced programmes with sets, reps and rest — or build your own.</p></article>
+          <article class="feature reveal"><div class="feature-icon">▶</div><h3>Guided sessions</h3><p>Tick off sets as you go with a live timer and rest countdown, then save in one tap.</p></article>
+          <article class="feature reveal"><div class="feature-icon">↗</div><h3>Progress tracking</h3><p>Weekly charts, personal records, muscle balance and body-weight trends.</p></article>
+          <article class="feature reveal"><div class="feature-icon">⚿</div><h3>Private &amp; secure</h3><p>Encrypted passwords and secure sessions. Your training data stays yours.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= CATEGORY SHOWCASE ======================== -->
+    <section class="section" id="library">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Exercise library</span>
+          <h2 class="display">Every muscle. Every goal.</h2>
+          <p class="muted">Seven categories, each with movements for beginners through to advanced athletes.</p>
+        </div>
+        <div class="cat-rail reveal">
+          <figure class="cat-card" data-cat="chest"><img src="/images/exercises/chest.svg" alt="Chest exercise illustration" loading="lazy" /><figcaption>Chest</figcaption></figure>
+          <figure class="cat-card" data-cat="back"><img src="/images/exercises/back.svg" alt="Back exercise illustration" loading="lazy" /><figcaption>Back</figcaption></figure>
+          <figure class="cat-card" data-cat="legs"><img src="/images/exercises/legs.svg" alt="Legs exercise illustration" loading="lazy" /><figcaption>Legs</figcaption></figure>
+          <figure class="cat-card" data-cat="arms"><img src="/images/exercises/arms.svg" alt="Arms exercise illustration" loading="lazy" /><figcaption>Arms</figcaption></figure>
+          <figure class="cat-card" data-cat="shoulders"><img src="/images/exercises/shoulders.svg" alt="Shoulders exercise illustration" loading="lazy" /><figcaption>Shoulders</figcaption></figure>
+          <figure class="cat-card" data-cat="abs"><img src="/images/exercises/abs.svg" alt="Abs exercise illustration" loading="lazy" /><figcaption>Abs</figcaption></figure>
+          <figure class="cat-card" data-cat="cardio"><img src="/images/exercises/cardio.svg" alt="Cardio exercise illustration" loading="lazy" /><figcaption>Cardio</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ HOW IT WORKS ========================== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2 class="display">Three steps to momentum.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-num">01</span><h3>Set your goal</h3><p>Tell us your level and what you're training for. Pulseform suggests a plan that fits.</p></li>
+          <li class="step reveal"><span class="step-num">02</span><h3>Follow the plan</h3><p>Start a guided session, tick off each set and let the rest timer keep you honest.</p></li>
+          <li class="step reveal"><span class="step-num">03</span><h3>See the progress</h3><p>Every workout feeds your charts, streaks and personal records automatically.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================ CTA =============================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2 class="display">Your next PR starts today.</h2>
+            <p>Free account. No credit card. Ready in 30 seconds.</p>
+          </div>
+          <a href="/register.html" class="btn btn-lg cta-btn">Get started</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container row-between wrap">
+      <a href="/" class="brand"><img src="/images/logo.svg" alt="" width="26" height="26" /><span>Pulseform</span></a>
+      <p class="faint">© <span id="year"></span> Pulseform — sample fitness application.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

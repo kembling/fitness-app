@@ -1,0 +1,17 @@
+{
+  // TypeScript compiler settings for the API.
+  "compilerOptions": {
+    "target": "ES2022",            // modern JS output – Node 20+ understands it natively
+    "module": "NodeNext",          // real ES modules, as Node runs them ("type": "module")
+    "moduleResolution": "NodeNext",
+    "rootDir": "src",              // source lives in src/ ...
+    "outDir": "dist",              // ... and `npm run build` writes JS into dist/
+    "strict": true,                // full type safety (no implicit any, strict null checks, ...)
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "sourceMap": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

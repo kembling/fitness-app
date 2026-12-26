@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="chest exercise illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1410"/><stop offset="1" stop-color="#0c0e11"/></linearGradient>
+    <radialGradient id="r" cx=".72" cy=".28" r=".7"><stop offset="0" stop-color="#FF6B4A" stop-opacity=".55"/><stop offset="1" stop-color="#FF6B4A" stop-opacity="0"/></radialGradient>
+    <pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#p)"/><rect width="600" height="400" fill="url(#r)"/>
+  <circle cx="470" cy="90" r="150" fill="none" stroke="#FF6B4A" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="470" cy="90" r="105" fill="none" stroke="#FF6B4A" stroke-opacity=".15" stroke-width="2"/>
+    <ellipse cx="300" cy="362" rx="190" ry="10" fill="#000" opacity=".35"/>
+    <g fill="#39404a"><rect x="150" y="262" width="300" height="18" rx="9"/><rect x="180" y="276" width="14" height="80" rx="6"/><rect x="406" y="276" width="14" height="80" rx="6"/></g>
+    <g fill="none" stroke="#F4F6F8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M205 244 L365 248 M365 248 L425 222 L445 350 M218 240 L210 196 L216 150"/></g>
+    <circle cx="180" cy="236" r="22" fill="#F4F6F8"/>
+    <path d="M110 150H330" stroke="#FF6B4A" stroke-width="10" stroke-linecap="round"/><rect x="116" y="114" width="18" height="72" rx="5" fill="#FF6B4A"/><rect x="306" y="114" width="18" height="72" rx="5" fill="#FF6B4A"/></svg>
